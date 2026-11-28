@@ -116,7 +116,7 @@ public class ClienteServiceImpl implements ClienteService {
         clienteDao.save(cliente);
 
         if (activo && estabaInactivo) {
-            emailService.enviarCuentaActivada(cliente.getEmail(), cliente.getNombre());
+            emailService.enviarCuentaActivada(cliente);
         }
     }
 

@@ -126,13 +126,13 @@
             <div class="grid g2 cat-avisos">
                 <div class="note-box">
                     <svg th:replace="~{fragments/iconos :: warn}"></svg>
-                    <div>Una plataforma que ya tenga juegos asignados no se puede eliminar: la relación
-                        vive en <code>videojuego_plataforma</code> y la clave ajena lo impide. Para
+                    <div th:text="#{plataformas.aviso.enUso}">Una plataforma que ya tenga juegos asignados no se puede eliminar: la relación
+                        vive en videojuego_plataforma y la clave ajena lo impide. Para
                         quitarla habría que reasignar antes esos juegos.</div>
                 </div>
                 <div class="note-box">
                     <svg th:replace="~{fragments/iconos :: check}"></svg>
-                    <div>El código es el identificador corto y se guarda en mayúsculas. El nombre es lo
+                    <div th:text="#{plataformas.aviso.codigo}">El código es el identificador corto y se guarda en mayúsculas. El nombre es lo
                         que se ve en la tienda. Los dos son únicos en la tabla.</div>
                 </div>
             </div>

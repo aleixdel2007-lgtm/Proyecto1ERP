@@ -132,7 +132,7 @@ public class ClaveLicenciaServiceImpl implements ClaveLicenciaService {
         List<Empleado> gestores = empleadoDao.listarFiltrado(null, null, Rol.GESTOR_INVENTARIO);
 
         for (Empleado gestor : gestores) {
-            emailService.enviarAvisoStockBajo(gestor.getEmail(), videojuego.getTitulo(), quedan);
+            emailService.enviarAvisoStockBajo(gestor, videojuego.getTitulo(), quedan);
         }
     }
 

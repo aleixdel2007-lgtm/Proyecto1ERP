@@ -135,7 +135,8 @@
                                             <span th:text="${c.nombre}">Acción</span>
                                         </label>
                                     </div>
-                                    <span class="hint" th:if="${#lists.isEmpty(categorias)}">
+                                    <span class="hint" th:if="${#lists.isEmpty(categorias)}"
+                                          th:text="#{videojuegos.hint.sinCategorias}">
                                         Todavía no hay categorías creadas.</span>
                                 </div>
 
@@ -149,7 +150,8 @@
                                             <span th:text="${p.nombre}">PC</span>
                                         </label>
                                     </div>
-                                    <span class="hint" th:if="${#lists.isEmpty(plataformas)}">
+                                    <span class="hint" th:if="${#lists.isEmpty(plataformas)}"
+                                          th:text="#{videojuegos.hint.sinPlataformas}">
                                         Todavía no hay plataformas creadas.</span>
                                 </div>
 
@@ -240,7 +242,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="img-vacia" th:if="${portada == null}">
+                                    <div class="img-vacia" th:if="${portada == null}" th:text="#{videojuegos.img.sinPortada}">
                                         Sin portada. En el listado y en la tienda este juego sale con un hueco.
                                     </div>
                                 </div>
@@ -272,7 +274,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="img-vacia" th:if="${banner == null}">
+                                    <div class="img-vacia" th:if="${banner == null}" th:text="#{videojuegos.img.sinBanner}">
                                         Sin banner. La ficha de la tienda usará la portada.
                                     </div>
                                 </div>
@@ -306,7 +308,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="img-vacia" th:if="${#lists.isEmpty(capturas)}">
+                                    <div class="img-vacia" th:if="${#lists.isEmpty(capturas)}" th:text="#{videojuegos.img.sinCapturas}">
                                         Todavía no hay capturas.
                                     </div>
                                 </div>

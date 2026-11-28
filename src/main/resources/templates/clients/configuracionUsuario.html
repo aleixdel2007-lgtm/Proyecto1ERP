@@ -91,7 +91,7 @@
             <form th:action="@{/user/profile}" method="post">
                 <div class="card-head">
                     <h3 th:text="#{perfil.datos}">Mis datos</h3>
-                    <a class="btn" th:href="@{/user/changePassword}">Cambiar password</a>
+                    <a class="btn" th:href="@{/user/changePassword}" th:text="#{perfil.cambiarPassword}">Cambiar password</a>
                 </div>
                 <div class="card-body">
                     <div class="form-grid">
@@ -144,7 +144,7 @@
                                 <label for="pais" th:text="#{perfil.pais}">País</label>
                                 <input class="inp" type="text" id="pais" name="pais" autocomplete="country-name"
                                        th:value="${cliente.pais}" readonly>
-                                <span class="hint">El país no se puede cambiar.</span>
+                                <span class="hint" th:text="#{perfil.pais.hint}">El país no se puede cambiar.</span>
 
                             </div>
 
@@ -161,7 +161,7 @@
                                 <label for="ciudad" th:text="#{perfil.ciudad}">Ciudad</label>
                                 <input class="inp" type="text" id="ciudad" name="ciudad" autocomplete="address-level2"
                                        th:value="${cliente.ciudad}" readonly>
-                                <span class="hint">La ciudad no se puede cambiar.</span>
+                                <span class="hint" th:text="#{perfil.ciudad.hint}">La ciudad no se puede cambiar.</span>
                             </div>
 
                             <div class="frow wide">

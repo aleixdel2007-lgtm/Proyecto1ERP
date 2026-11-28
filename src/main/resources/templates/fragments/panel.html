@@ -108,7 +108,7 @@
          <!-- Campanita del gestor de clientes: al pulsarla se abre un desplegable con el aviso -->
         <div sec:authorize="hasAnyRole('GESTOR_CLIENTES')" class="campana-wrap">
             <button type="button" id="campana" class="campana" data-canal="/topic/clientes"
-                    title="Avisos de clientes" aria-haspopup="true" aria-expanded="false">
+                    title="Avisos de clientes" th:title="#{panel.avisos.clientes}" aria-haspopup="true" aria-expanded="false">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
@@ -119,15 +119,15 @@
                       th:text="${pendientesClientes}">0</span>
             </button>
             <div class="campana-menu" hidden>
-                <p class="campana-menu-titulo">Solicitudes de activación pendientes</p>
-                <a class="campana-menu-enlace" th:href="@{/clientes}" href="/clientes">Ver solicitudes</a>
+                <p class="campana-menu-titulo" th:text="#{panel.avisos.clientes.titulo}">Solicitudes de activación pendientes</p>
+                <a class="campana-menu-enlace" th:href="@{/clientes}" href="/clientes" th:text="#{panel.avisos.clientes.enlace}">Ver solicitudes</a>
             </div>
         </div>
 
         <!-- Campanita del gestor de productos: juegos de colaboradores pendientes de revision -->
         <div sec:authorize="hasAnyRole('GESTOR_PRODUCTOS')" class="campana-wrap">
             <button type="button" class="campana" data-canal="/topic/productos"
-                    title="Avisos de productos" aria-haspopup="true" aria-expanded="false">
+                    title="Avisos de productos" th:title="#{panel.avisos.productos}" aria-haspopup="true" aria-expanded="false">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
@@ -138,8 +138,8 @@
                       th:text="${pendientesJuegos}">0</span>
             </button>
             <div class="campana-menu" hidden>
-                <p class="campana-menu-titulo">Juegos de colaboradores por revisar</p>
-                <a class="campana-menu-enlace" th:href="@{/catalogo/videojuegos}" href="/catalogo/videojuegos">Ver juegos</a>
+                <p class="campana-menu-titulo" th:text="#{panel.avisos.productos.titulo}">Juegos de colaboradores por revisar</p>
+                <a class="campana-menu-enlace" th:href="@{/catalogo/videojuegos}" href="/catalogo/videojuegos" th:text="#{panel.avisos.productos.enlace}">Ver juegos</a>
             </div>
         </div>
          

@@ -168,6 +168,12 @@ uno entra en su idioma desde cualquier navegador.
 El selector flotante y `?lang=es|en|ca` siguen siendo un cambio **temporal**: mueven la cookie de
 la sesión y no tocan la preferencia guardada.
 
+Los correos salen en el idioma **del destinatario**, no en el de quien dispara la acción:
+`enviarCuentaActivada` y `enviarAvisoStockBajo` reciben la entidad (`Cliente`, `Empleado`) y leen
+su preferencia. La cuenta la activa un gestor que puede estar trabajando en inglés, y el cliente
+la recibe en el suyo; el aviso de stock bajo va a todos los gestores de inventario, cada uno en
+el que tenga guardado.
+
 **No se elige al registrarse.** Una cuenta nueva empieza en castellano y su dueño la cambia desde
 su perfil cuando quiere.
 
