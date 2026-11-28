@@ -48,21 +48,30 @@ public class TiendaServiceImpl implements TiendaService {
     public List<Videojuego> listarCatalogo(String texto, Long categoriaId, Long plataformaId,
                                            BigDecimal precioMin, BigDecimal precioMax, String orden) {
 
-        return buscar(texto, categoriaId, plataformaId, precioMin, precioMax, orden, false, false);
+        List<Videojuego> filtrados = videojuegoDao.listarCatalogoTienda(
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+
+        return ordenar(conClasificacion(filtrados), orden);
     }
 
     @Override
     public List<Videojuego> listarOfertas(String texto, Long categoriaId, Long plataformaId,
                                           BigDecimal precioMin, BigDecimal precioMax, String orden) {
 
-        return buscar(texto, categoriaId, plataformaId, precioMin, precioMax, orden, false, true);
+        List<Videojuego> filtrados = videojuegoDao.listarOfertasTienda(
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+
+        return ordenar(conClasificacion(filtrados), orden);
     }
 
     @Override
     public List<Videojuego> listarColaboraciones(String texto, Long categoriaId, Long plataformaId,
                                                  BigDecimal precioMin, BigDecimal precioMax, String orden) {
 
-        return buscar(texto, categoriaId, plataformaId, precioMin, precioMax, orden, true, false);
+        List<Videojuego> filtrados = videojuegoDao.listarColaboracionesTienda(
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+
+        return ordenar(conClasificacion(filtrados), orden);
     }
 
     @Override
@@ -115,17 +124,6 @@ public class TiendaServiceImpl implements TiendaService {
     @Override
     public List<Plataforma> listarPlataformas() {
         return plataformaDao.listarFiltrado(null);
-    }
-
-    private List<Videojuego> buscar(String texto, Long categoriaId, Long plataformaId,
-                                    BigDecimal precioMin, BigDecimal precioMax, String orden,
-                                    boolean soloColaborador, boolean soloOfertas) {
-
-        List<Videojuego> filtrados = videojuegoDao.listarCatalogo(
-                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax,
-                soloColaborador, soloOfertas);
-
-        return ordenar(conClasificacion(filtrados), orden);
     }
 
     private List<Videojuego> conClasificacion(List<Videojuego> videojuegos) {
