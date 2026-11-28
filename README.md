@@ -155,6 +155,8 @@ falten sin pisar las que ya están, y desde ahí las sirve `MongoMessageSource`.
   `MessageFormat` se los come. Sin `{0}` no hace falta.
 - Convención: el mensaje de una excepción **es la clave de traducción**, no el texto. El
   controlador la resuelve con `messageSource.getMessage(...)`.
+- Estas tres reglas no dependen de que nadie se acuerde: las vigila `TraduccionesTest`, y
+  como los tests corren al arrancar, una traducción mal puesta no deja arrancar.
 
 ## Tests
 
@@ -162,10 +164,24 @@ falten sin pisar las que ya están, y desde ahí las sirve `MongoMessageSource`.
 mvn test
 ```
 
-Son 22 pruebas en cuatro clases. `AccesoTest`, `ClientesTest` y `PanelControlTest` levantan
+Son 30 pruebas en cinco clases. `AccesoTest`, `ClientesTest` y `PanelControlTest` levantan
 solo su controlador con `@WebMvcTest`; `PanelServiceTest` prueba el servicio del panel con
 Mockito. Ninguna necesita base de datos ni Docker, y los textos se leen de los `.properties`,
 así que una clave que falte hace fallar la prueba.
+
+`TraduccionesTest` no levanta Spring: lee los tres `.properties`, las plantillas y el código,
+y falla si alguna de estas ocho cosas no cuadra.
+
+| Comprueba | Por qué |
+|---|---|
+| Las tres listas de claves son idénticas | Un idioma incompleto cae al castellano sin avisar |
+| Ninguna clave repetida en un fichero | La segunda gana en silencio |
+| Los mismos `{0}`, `{1}`… en los tres idiomas | Un parámetro de menos sale literal en pantalla |
+| Apóstrofos doblados en catalán si hay parámetros | `MessageFormat` se los come |
+| Toda clave `#{...}` de las plantillas existe | Si no, la página pinta `??clave_es??` |
+| Todo literal del Java con prefijo de traducción existe | Caza los mensajes de excepción sin clave |
+| Cada valor de `Rol`, `EstadoClave`, `EstadoCompra`, `EstadoPedido` y `TipoImagen` tiene su clave | Las plantillas las construyen concatenando (`#{'rol.' + ...}`), así que un valor nuevo no da error de compilación |
+| Los tres ficheros son UTF-8 válido y sin BOM | Un fichero guardado en otra codificación rompe las tildes, y un BOM se cuela dentro de la primera clave |
 
 Están enganchadas a la fase `process-classes`, de modo que **se ejecutan también al arrancar
 la aplicación**: si una se rompe, el arranque se para antes de levantar nada.

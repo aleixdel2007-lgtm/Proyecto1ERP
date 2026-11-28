@@ -109,7 +109,7 @@ class PanelControlTest {
             assertThat(mvc.get().uri("/panelControl").locale(Locale.of(idioma)))
                     .hasStatusOk()
                     .bodyText()
-                    .doesNotContain("??panel.inicio");
+                    .doesNotContain("??");
         }
     }
 
