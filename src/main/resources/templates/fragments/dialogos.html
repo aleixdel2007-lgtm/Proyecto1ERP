@@ -65,13 +65,17 @@
         <h3 th:text="#{importacion.titulo}">Importar desde CSV</h3>
         <p th:text="#{importacion.texto}">El fichero trae una fila por cuenta, con todos sus datos.</p>
 
-        <form th:action="@{${accion}}" method="post" enctype="multipart/form-data">
+        <form th:action="@{${accion}}" method="post" enctype="multipart/form-data"
+              data-importacion
+              th:attr="data-txt-procesando=#{importacion.procesando}">
 
             <label class="dlg-lbl" th:text="#{importacion.fichero}">Fichero CSV</label>
             <input class="inp" type="file" name="archivo" accept=".csv,text/csv" required>
 
             <a class="dlg-plantilla" th:href="@{${plantilla}}"
                th:text="#{importacion.plantilla}">Descargar la plantilla</a>
+            <span class="dlg-hint" th:text="#{importacion.plantilla.hint}">Baja solo con la fila de
+                cabecera: añade debajo una fila por cuenta.</span>
 
             <div class="dlg-acts">
                 <button type="submit" class="btn btn-primary"
@@ -81,6 +85,8 @@
             </div>
         </form>
     </dialog>
+
+    <script th:src="@{/js/importacion-csv.js}" src="../../static/js/importacion-csv.js"></script>
 
 </th:block>
 

@@ -159,26 +159,38 @@ class ImportacionTest {
     }
 
     @Test
-    void laPlantillaDeEmpleadosQueSeDescargaEsUnFicheroValido() {
+    void lasPlantillasBajanSoloConLaCabeceraYSinNingunaCuentaDeEjemplo() {
+
+        assertThat(importacion.plantillaEmpleados().lines()).hasSize(1);
+        assertThat(importacion.plantillaColaboradores().lines()).hasSize(1);
+    }
+
+    @Test
+    void laPlantillaSolaCuadraDeCabeceraPeroNoTraeFilas() {
+
+        Informe informe = importacion.importarEmpleados(fichero(importacion.plantillaEmpleados()));
+
+        assertThat(informe.isProcesado()).isFalse();
+        assertThat(informe.rechazos().get(0).motivo()).isEqualTo("importacion.error.ficheroVacio");
+    }
+
+    @Test
+    void laPlantillaDeEmpleadosConUnaFilaDebajoSeImporta() {
 
         given(empleadoService.buscarDepartamentoXNombre("Producto")).willReturn(departamento());
 
-        MockMultipartFile fichero = new MockMultipartFile("archivo", "empleados.csv", "text/csv",
-                importacion.plantillaEmpleados().getBytes(StandardCharsets.UTF_8));
-
-        Informe informe = importacion.importarEmpleados(fichero);
+        Informe informe = importacion.importarEmpleados(fichero(importacion.plantillaEmpleados()
+                + "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026\r\n"));
 
         assertThat(informe.isProcesado()).isTrue();
         assertThat(informe.creados()).isEqualTo(1);
     }
 
     @Test
-    void laPlantillaDeColaboradoresQueSeDescargaEsUnFicheroValido() {
+    void laPlantillaDeColaboradoresConUnaFilaDebajoSeImporta() {
 
-        MockMultipartFile fichero = new MockMultipartFile("archivo", "colaboradores.csv", "text/csv",
-                importacion.plantillaColaboradores().getBytes(StandardCharsets.UTF_8));
-
-        Informe informe = importacion.importarColaboradores(fichero);
+        Informe informe = importacion.importarColaboradores(fichero(importacion.plantillaColaboradores()
+                + "jordi@example.com;Jordi;Bastida;Andorra;CA;true;Ludus2026\r\n"));
 
         assertThat(informe.isProcesado()).isTrue();
         assertThat(informe.creados()).isEqualTo(1);
@@ -214,6 +226,11 @@ class ImportacionTest {
         departamento.setNombre("Producto");
 
         return departamento;
+    }
+
+    private MockMultipartFile fichero(String texto) {
+        return new MockMultipartFile("archivo", "importacion.csv", "text/csv",
+                texto.getBytes(StandardCharsets.UTF_8));
     }
 
     private MockMultipartFile csvDeEmpleados(String... filas) {

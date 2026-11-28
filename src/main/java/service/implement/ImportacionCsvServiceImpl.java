@@ -127,15 +127,12 @@ public class ImportacionCsvServiceImpl implements ImportacionCsvService {
 
     @Override
     public String plantillaEmpleados() {
-        return "\ufeff" + CABECERA_EMPLEADOS + "\r\n"
-                + "marta.ferrer@luduserp.cat;Marta;Ferrer;GESTOR_PRODUCTOS;Producto;Gestora de productos;"
-                + "12345678Z;ES9121000418450200051332;2026-01-15;ES;true;Ludus2026\r\n";
+        return "\ufeff" + CABECERA_EMPLEADOS + "\r\n";
     }
 
     @Override
     public String plantillaColaboradores() {
-        return "\ufeff" + CABECERA_COLABORADORES + "\r\n"
-                + "jordi.bastida@example.com;Jordi;Bastida;Andorra;CA;true;Ludus2026\r\n";
+        return "\ufeff" + CABECERA_COLABORADORES + "\r\n";
     }
 
     private AltaEmpleado altaDeEmpleado(String[] fila, Set<String> emails, Set<String> nifs) {

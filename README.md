@@ -186,7 +186,10 @@ contraseña incluida: una fila es un alta, y pasa por el mismo servicio que el f
 que la contraseña acaba cifrada con BCrypt, y el NIF y el IBAN con AES-256-GCM.
 
 El separador es el punto y coma, la codificación UTF-8, y la primera fila tiene que ser
-exactamente la de la plantilla, que se descarga desde el propio diálogo.
+exactamente la de la plantilla, que se descarga desde el propio diálogo. La plantilla baja
+**solo con la fila de cabecera** y sin ninguna cuenta de ejemplo, a propósito: una fila de
+muestra se importaría tal cual, así que lo único que haría es dar error. Lleva BOM para que
+Excel abra bien las tildes, y el importador lo descarta al leer la cabecera.
 
 | Fichero | Columnas |
 |---|---|
@@ -207,6 +210,12 @@ departamento que no existe, un correo ya registrado, un NIF repetido dentro del 
 una fecha ilegible— la pantalla de informe dice la línea, el campo, el valor que traía y el
 motivo, y no se ha creado ninguna cuenta.
 
+Mientras el servidor valida y escribe, el diálogo enseña una barra de proceso y deja los
+botones inertes (`js/importacion-csv.js`), para que nadie piense que la pantalla se ha colgado
+ni vuelva a darle a Importar. No es una barra de porcentaje como la del colaborador que sube un
+juego: ahí lo que tarda son los megas del ZIP y `xhr.upload.onprogress` sabe cuántos van; aquí
+el fichero son unos kilobytes y el tiempo se lo lleva el servidor, que no informa de su avance.
+
 Las reglas no se duplican en ningún sitio: `EmpleadoServiceImpl` y `ColaboradorServiceImpl`
 exponen el mismo `validar...` que usa el formulario, y la importación lo llama fila a fila. Los
 motivos del informe tampoco: el mensaje de cada excepción ya es una clave de traducción.
@@ -217,7 +226,7 @@ motivos del informe tampoco: el mensaje de cada excepción ya es una clave de tr
 mvn test
 ```
 
-Son 44 pruebas en siete clases. `AccesoTest`, `ClientesTest`, `PanelControlTest` y
+Son 46 pruebas en siete clases. `AccesoTest`, `ClientesTest`, `PanelControlTest` y
 `ImportacionWebTest` levantan solo su controlador con `@WebMvcTest`; `PanelServiceTest` y
 `ImportacionTest` prueban su servicio con Mockito. Ninguna necesita base de datos ni Docker, y
 los textos se leen de los `.properties`, así que una clave que falte hace fallar la prueba.
