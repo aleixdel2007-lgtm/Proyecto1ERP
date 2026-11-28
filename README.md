@@ -158,6 +158,19 @@ falten sin pisar las que ya están, y desde ahí las sirve `MongoMessageSource`.
 - Estas tres reglas no dependen de que nadie se acuerde: las vigila `TraduccionesTest`, y
   como los tests corren al arrancar, una traducción mal puesta no deja arrancar.
 
+### Qué idioma ve cada usuario
+
+Cada cuenta guarda el suyo en `usuario.idioma_preferencia` (enum `Idioma`, con `ES`, `EN` y `CA`,
+por defecto `ES`) y se elige en el bloque **Mis datos** del perfil. Al iniciar sesión, el
+`successHandler` de `SecurityConfig` siembra la cookie `idioma` con esa preferencia, así que cada
+uno entra en su idioma desde cualquier navegador.
+
+El selector flotante y `?lang=es|en|ca` siguen siendo un cambio **temporal**: mueven la cookie de
+la sesión y no tocan la preferencia guardada.
+
+**No se elige al registrarse.** Una cuenta nueva empieza en castellano y su dueño la cambia desde
+su perfil cuando quiere.
+
 ## Tests
 
 ```bash
@@ -180,7 +193,7 @@ y falla si alguna de estas ocho cosas no cuadra.
 | Apóstrofos doblados en catalán si hay parámetros | `MessageFormat` se los come |
 | Toda clave `#{...}` de las plantillas existe | Si no, la página pinta `??clave_es??` |
 | Todo literal del Java con prefijo de traducción existe | Caza los mensajes de excepción sin clave |
-| Cada valor de `Rol`, `EstadoClave`, `EstadoCompra`, `EstadoPedido` y `TipoImagen` tiene su clave | Las plantillas las construyen concatenando (`#{'rol.' + ...}`), así que un valor nuevo no da error de compilación |
+| Cada valor de `Rol`, `Idioma`, `EstadoClave`, `EstadoCompra`, `EstadoPedido` y `TipoImagen` tiene su clave | Las plantillas las construyen concatenando (`#{'rol.' + ...}`), así que un valor nuevo no da error de compilación |
 | Los tres ficheros son UTF-8 válido y sin BOM | Un fichero guardado en otra codificación rompe las tildes, y un BOM se cuela dentro de la primera clave |
 
 Están enganchadas a la fase `process-classes`, de modo que **se ejecutan también al arrancar

@@ -120,6 +120,15 @@
                                   th:text="#{perfil.email.hint}">Es tu identificador de acceso y no se puede cambiar.</span>
                         </div>
 
+                        <div class="frow">
+                            <label for="idioma" th:text="#{perfil.idioma}">Idioma de la interfaz</label>
+                            <select class="inp" id="idioma" name="idioma">
+                                <option th:each="i : ${idiomas}"
+                                        th:value="${i}" th:text="#{'idioma.' + ${i}}"
+                                        th:selected="${i == usuario.idiomaPreferencia}">Castellano</option>
+                            </select>
+                        </div>
+
                         <!-- Estos campos son de la tabla cliente, no de usuario: un empleado o un
                              colaborador no los tiene, y antes se les pintaban vacios. Sus datos de
                              empresa los lleva el administrador desde el panel. -->

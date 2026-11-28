@@ -2,10 +2,13 @@ package controller;
 
 import exception.imagen.ImagenInvalidaException;
 import exception.usuario.UsuarioNoEncontradoException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import java.time.LocalDate;
 import java.util.Locale;
 import model.seguridad.Cliente;
+import model.seguridad.Idioma;
 import model.seguridad.Usuario;
 import org.springframework.context.MessageSource;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,6 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import service.interfaces.UsuarioService;
 
@@ -25,6 +29,7 @@ public class ControllerPerfil {
 
     private final UsuarioService usuarioService;
     private final MessageSource messageSource;
+    private final LocaleResolver localeResolver;
 
     @GetMapping("/user/profile")
     public String profile(Authentication authentication, Model model) {
@@ -43,6 +48,7 @@ public class ControllerPerfil {
         // Solo los clientes tienen los datos extra del perfil
         model.addAttribute("cliente", usuario instanceof Cliente c ? c : null);
         model.addAttribute("imagen", usuarioService.buscarImagenPerfil(usuario.getId()));
+        model.addAttribute("idiomas", Idioma.values());
         return "clients/configuracionUsuario";
     }
 
@@ -61,23 +67,27 @@ public class ControllerPerfil {
             @RequestParam(required = false) String direccion,
             @RequestParam(required = false) String ciudad,
             @RequestParam(required = false) String pais,
+            @RequestParam Idioma idioma,
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaNacimiento,
-            RedirectAttributes flash, Locale locale) {
+            RedirectAttributes flash, Locale locale,
+            HttpServletRequest request, HttpServletResponse response) {
 
         // El usuario sale de la sesion: nadie puede editar el perfil de otro cambiando un id
         Usuario usuario = usuarioService.buscarUsuarioXEmail(authentication.getName());
 
         try {
             usuarioService.guardarDatosPersonales(usuario.getId(), nombre, apellidos,
-                    telefono, direccion, ciudad, pais, fechaNacimiento);
+                    telefono, direccion, ciudad, pais, fechaNacimiento, idioma);
 
         } catch (IllegalArgumentException e) {
             flash.addFlashAttribute("errorDatos", traducir(e.getMessage(), locale));
             return "redirect:/user/profile";
         }
 
-        flash.addFlashAttribute("okDatos", traducir("perfil.ok.datos", locale));
+        localeResolver.setLocale(request, response, idioma.toLocale());
+
+        flash.addFlashAttribute("okDatos", traducir("perfil.ok.datos", idioma.toLocale()));
 
         return "redirect:/user/profile";
     }

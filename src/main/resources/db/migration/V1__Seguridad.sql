@@ -19,6 +19,7 @@ CREATE TABLE usuario (
     rol                   VARCHAR(30)  NOT NULL,
     nombre                VARCHAR(80)  NOT NULL,
     apellidos             VARCHAR(120) NULL,
+    idioma_preferencia    VARCHAR(2)   NOT NULL DEFAULT 'ES',
     activo                BOOLEAN      NOT NULL DEFAULT TRUE,
     motivo_inactivacion   VARCHAR(255) NULL,
     intentos_fallidos     INT          NOT NULL DEFAULT 0,

@@ -33,6 +33,10 @@ public abstract class Usuario {
     @Column(name = "apellidos", length = 120)
     private String apellidos;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "idioma_preferencia", nullable = false, length = 2)
+    private Idioma idiomaPreferencia = Idioma.ES;
+
     @Column(name = "activo", nullable = false)
     private boolean activo = true;
 

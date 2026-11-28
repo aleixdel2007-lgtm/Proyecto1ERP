@@ -18,6 +18,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.LocaleResolver;
 import service.interfaces.UsuarioService;
 
 @Configuration
@@ -46,7 +47,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, UsuarioService usuarioService) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, UsuarioService usuarioService,
+            LocaleResolver localeResolver) throws Exception {
         http
                 // Las reglas se evaluan en orden: la primera que coincide gana
                 .authorizeHttpRequests(auth -> auth
@@ -83,6 +85,8 @@ public class SecurityConfig {
                 // Clientes y colaboradores van a la tienda; el resto de roles, a /panelControl
                 .successHandler((request, response, authentication) -> {
                     usuarioService.registrarAccesoCorrecto(authentication.getName());
+                    Usuario usuario = usuarioService.buscarUsuarioXEmail(authentication.getName());
+                    localeResolver.setLocale(request, response, usuario.getIdiomaPreferencia().toLocale());
                     boolean vaATienda = authentication.getAuthorities().stream()
                             .anyMatch(a -> a.getAuthority().equals("ROLE_" + Rol.CLIENTE.name())
                             || a.getAuthority().equals("ROLE_" + Rol.COLABORADOR.name()));

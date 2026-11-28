@@ -19,6 +19,7 @@ import java.util.stream.Stream;
 import model.aprovisionamiento.EstadoCompra;
 import model.catalogo.TipoImagen;
 import model.inventario.EstadoClave;
+import model.seguridad.Idioma;
 import model.seguridad.Rol;
 import model.ventas.EstadoPedido;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -49,7 +50,8 @@ class TraduccionesTest {
             new EnumTraducido("estadoClave", EstadoClave.class),
             new EnumTraducido("estadoCompra", EstadoCompra.class),
             new EnumTraducido("estadoPedido", EstadoPedido.class),
-            new EnumTraducido("tipoImagen", TipoImagen.class));
+            new EnumTraducido("tipoImagen", TipoImagen.class),
+            new EnumTraducido("idioma", Idioma.class));
 
     private static final Map<String, Map<String, String>> TEXTOS = new LinkedHashMap<>();
     private static final Map<String, List<String>> REPETIDAS = new LinkedHashMap<>();

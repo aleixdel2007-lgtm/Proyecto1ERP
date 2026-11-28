@@ -7,6 +7,7 @@ import exception.usuario.UsuarioNoEncontradoException;
 import java.time.LocalDate;
 import java.util.Locale;
 import model.seguridad.Cliente;
+import model.seguridad.Idioma;
 import model.seguridad.ImagenUsuario;
 import model.seguridad.Usuario;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,7 +49,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public void guardarDatosPersonales(Long usuarioId, String nombre, String apellidos,
                                        String telefono, String direccion, String ciudad,
-                                       String pais, LocalDate fechaNacimiento) {
+                                       String pais, LocalDate fechaNacimiento, Idioma idioma) {
 
         Usuario usuario = buscarUsuarioXId(usuarioId);
 
@@ -58,6 +59,10 @@ public class UsuarioServiceImpl implements UsuarioService {
 
         usuario.setNombre(nombre.trim());
         usuario.setApellidos(normalizarTexto(apellidos));
+
+        if (idioma != null) {
+            usuario.setIdiomaPreferencia(idioma);
+        }
 
         if (usuario instanceof Cliente cliente) {
             cliente.setTelefono(normalizarTexto(telefono));
