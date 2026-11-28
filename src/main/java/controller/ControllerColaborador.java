@@ -3,11 +3,16 @@ package controller;
 import exception.colaborador.ColaboradorConJuegosException;
 import exception.email.EmailDuplicadoException;
 import exception.imagen.ImagenInvalidaException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import model.seguridad.Colaborador;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,12 +23,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import service.interfaces.ColaboradorService;
+import service.interfaces.ImportacionCsvService;
+import service.interfaces.ImportacionCsvService.Informe;
 
 @Controller
 public class ControllerColaborador {
 
     @Autowired
     private ColaboradorService colaboradorService;
+
+    @Autowired
+    private ImportacionCsvService importacionCsvService;
 
     @Autowired
     private MessageSource messageSource;
@@ -118,6 +128,40 @@ public class ControllerColaborador {
         flash.addFlashAttribute("mensaje", messageSource.getMessage("colaboradores.ok.guardado", null, locale));
 
         return "redirect:/admin/colaboradores";
+    }
+
+    @GetMapping("/admin/colaboradores/importar/plantilla")
+    public ResponseEntity<byte[]> plantillaColaboradores() {
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"colaboradores.csv\"")
+                .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
+                .body(importacionCsvService.plantillaColaboradores().getBytes(StandardCharsets.UTF_8));
+    }
+
+    @PostMapping("/admin/colaboradores/importar")
+    public String importarColaboradores(
+            @RequestParam(value = "archivo", required = false) MultipartFile archivo,
+            Model model,
+            RedirectAttributes flash,
+            Locale locale) {
+
+        Informe informe;
+
+        try {
+            informe = importacionCsvService.importarColaboradores(archivo);
+
+        } catch (DataIntegrityViolationException e) {
+            flash.addFlashAttribute("error",
+                    messageSource.getMessage("importacion.error.noProcesado", null, locale));
+            return "redirect:/admin/colaboradores";
+        }
+
+        model.addAttribute("informe", informe);
+        model.addAttribute("seccion", "colaboradores");
+        model.addAttribute("volver", "/admin/colaboradores");
+
+        return "importacion/informe";
     }
 
     @PostMapping("/admin/colaboradores/eliminar/{id}")

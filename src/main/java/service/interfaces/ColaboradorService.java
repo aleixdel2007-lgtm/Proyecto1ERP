@@ -14,6 +14,8 @@ public interface ColaboradorService {
 
     Colaborador guardarColaborador(Colaborador colaborador, String password);
 
+    void validarColaborador(Colaborador colaborador);
+
     void eliminarColaborador(Long id);
 
     ImagenUsuario buscarImagenPerfil(Long colaboradorId);

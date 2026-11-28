@@ -28,8 +28,12 @@
                     <p th:text="#{colaboradores.intro}">Nadie se registra como colaborador: la cuenta se crea aquí.</p>
                 </div>
                 <div class="page-actions">
+                    <button type="button" class="btn"
+                            onclick="document.getElementById('dlg-importar').showModal()">
+                        <svg th:replace="~{fragments/iconos :: upload}"></svg> <span th:text="#{importacion.boton}">Importar CSV</span></button>
                     <a class="btn btn-primary" th:href="@{/admin/colaboradores/nuevo}">
                         <svg th:replace="~{fragments/iconos :: plus}"></svg> <span th:text="#{colaboradores.nuevo}">Nuevo colaborador</span></a>
+                    <th:block th:replace="~{fragments/dialogos :: importarCsv('/admin/colaboradores/importar', '/admin/colaboradores/importar/plantilla')}"></th:block>
                 </div>
             </div>
 

@@ -70,9 +70,7 @@ public class EmpleadoServiceImpl implements EmpleadoService {
     @Override
     public Empleado guardarEmpleado(Empleado empleado, Long departamentoId, String password) {
 
-        validarRol(empleado);
-        validarEmailRepetido(empleado);
-        validarNifRepetido(empleado);
+        validarEmpleado(empleado);
 
         if (empleado.getId() == null) {
             return crearEmpleado(empleado, departamentoId, password);
@@ -114,6 +112,14 @@ public class EmpleadoServiceImpl implements EmpleadoService {
         }
 
         return empleadoDao.save(existente);
+    }
+
+    @Override
+    public void validarEmpleado(Empleado empleado) {
+
+        validarRol(empleado);
+        validarEmailRepetido(empleado);
+        validarNifRepetido(empleado);
     }
 
     private void validarRol(Empleado empleado) {
@@ -175,6 +181,21 @@ public class EmpleadoServiceImpl implements EmpleadoService {
             return null;
         }
         return IndiceCiego.hash(nif);
+    }
+
+    @Override
+    public Departamento buscarDepartamentoXNombre(String nombre) {
+
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("empleados.error.departamentoObligatorio");
+        }
+
+        Departamento departamento = departamentoDao.findByNombreIgnoreCase(nombre.trim()).orElse(null);
+
+        if (departamento == null) {
+            throw new IllegalArgumentException("empleados.error.departamentoNoExiste");
+        }
+        return departamento;
     }
 
     private Departamento buscarDepartamento(Long departamentoId) {

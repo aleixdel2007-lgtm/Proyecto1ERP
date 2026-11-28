@@ -59,5 +59,30 @@
 
 </th:block>
 
+<th:block th:fragment="importarCsv(accion, plantilla)">
+
+    <dialog id="dlg-importar" class="dlg-confirm">
+        <h3 th:text="#{importacion.titulo}">Importar desde CSV</h3>
+        <p th:text="#{importacion.texto}">El fichero trae una fila por cuenta, con todos sus datos.</p>
+
+        <form th:action="@{${accion}}" method="post" enctype="multipart/form-data">
+
+            <label class="dlg-lbl" th:text="#{importacion.fichero}">Fichero CSV</label>
+            <input class="inp" type="file" name="archivo" accept=".csv,text/csv" required>
+
+            <a class="dlg-plantilla" th:href="@{${plantilla}}"
+               th:text="#{importacion.plantilla}">Descargar la plantilla</a>
+
+            <div class="dlg-acts">
+                <button type="submit" class="btn btn-primary"
+                        th:text="#{importacion.importar}">Importar</button>
+                <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()"
+                        th:text="#{comun.cancelar}">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+</th:block>
+
 </body>
 </html>

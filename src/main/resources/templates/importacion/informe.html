@@ -1,0 +1,86 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{importacion.titulo} + ' · LudusERP'">Importar desde CSV · LudusERP</title>
+    <link rel="stylesheet" th:href="@{/css/panel.css}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside th:replace="~{fragments/panel :: menu(${seccion})}"></aside>
+
+    <div class="main">
+
+        <header th:replace="~{fragments/panel :: barra(#{panel.seccion.admin}, #{importacion.titulo})}"></header>
+
+        <main class="canvas">
+
+            <div class="alert alert-ok" th:if="${informe.isProcesado()}"
+                 th:text="#{importacion.ok(${informe.creados()})}">Se han creado 12 fichas.</div>
+
+            <div class="alert alert-err" th:unless="${informe.isProcesado()}"
+                 th:text="#{importacion.ko}">No se ha podido procesar el fichero: no se ha creado nada.</div>
+
+            <div class="page-head">
+                <div>
+                    <h1 th:text="#{importacion.titulo}">Importar desde CSV</h1>
+                    <p th:text="#{'importacion.informe.' + ${seccion}}">Resultado del fichero de empleados.</p>
+                </div>
+                <div class="page-actions">
+                    <a class="btn btn-primary" th:href="@{${volver}}">
+                        <svg th:replace="~{fragments/iconos :: back}"></svg> <span th:text="#{comun.volverListado}">Volver al listado</span></a>
+                </div>
+            </div>
+
+            <div class="card" th:unless="${informe.isProcesado()}">
+
+                <div class="card-head">
+                    <h3 th:text="#{importacion.rechazos}">Filas rechazadas</h3>
+                    <span class="sub" th:text="#{importacion.leidas(${informe.leidas()})}">Se han leído 20 filas.</span>
+                </div>
+
+                <div class="card-body tight">
+                    <div class="tbl-wrap">
+                        <table class="tbl">
+                            <thead>
+                            <tr>
+                                <th class="num" th:text="#{importacion.col.linea}">Línea</th>
+                                <th th:text="#{importacion.col.campo}">Campo</th>
+                                <th th:text="#{importacion.col.valor}">Valor</th>
+                                <th th:text="#{importacion.col.motivo}">Motivo</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="r : ${informe.rechazos()}">
+                                <td class="num" th:text="${r.linea() == 0} ? '-' : ${r.linea()}">4</td>
+                                <td><span class="chip" th:unless="${#strings.isEmpty(r.campo())}"
+                                          th:text="${r.campo()}">departamento</span></td>
+                                <td th:text="${r.valor()}">Marketing</td>
+                                <td th:text="#{${r.motivo()}}">El departamento no existe</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid g2">
+                <div class="note-box">
+                    <svg th:replace="~{fragments/iconos :: warn}"></svg>
+                    <div th:text="#{importacion.aviso.todoONada}">O entra el fichero completo, o no entra nada.</div>
+                </div>
+                <div class="note-box">
+                    <svg th:replace="~{fragments/iconos :: check}"></svg>
+                    <div th:text="#{importacion.aviso.alta}">Cada fila crea la cuenta igual que el formulario de alta.</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

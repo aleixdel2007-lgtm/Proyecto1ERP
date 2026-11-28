@@ -60,7 +60,7 @@ public class ColaboradorServiceImpl implements ColaboradorService {
     @Override
     public Colaborador guardarColaborador(Colaborador colaborador, String password) {
 
-        validarEmailRepetido(colaborador);
+        validarColaborador(colaborador);
 
         if (colaborador.getId() == null) {
             return crearColaborador(colaborador, password);
@@ -94,6 +94,12 @@ public class ColaboradorServiceImpl implements ColaboradorService {
         }
 
         return colaboradorDao.save(existente);
+    }
+
+    @Override
+    public void validarColaborador(Colaborador colaborador) {
+
+        validarEmailRepetido(colaborador);
     }
 
     private void validarEmailRepetido(Colaborador colaborador) {

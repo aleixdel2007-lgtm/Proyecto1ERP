@@ -37,6 +37,7 @@ resúmenes por tema en `resumenes/` —cada uno en PDF y en HTML, los HTML dentr
 | Correo | Spring Mail contra Mailpit |
 | Tareas | `@Scheduled`: cada 5 minutos cancela los pedidos pendientes de pago que han caducado |
 | Facturas | openhtmltopdf |
+| Alta masiva | opencsv, para los CSV de empleados y colaboradores |
 
 ## Requisitos
 
@@ -177,16 +178,49 @@ el que tenga guardado.
 **No se elige al registrarse.** Una cuenta nueva empieza en castellano y su dueño la cambia desde
 su perfil cuando quiere.
 
+## Alta masiva desde CSV
+
+Los listados de empleados y de colaboradores llevan un botón **Importar CSV** que da de alta
+muchas cuentas de una vez. El fichero trae **los mismos datos que pide el formulario de alta**,
+contraseña incluida: una fila es un alta, y pasa por el mismo servicio que el formulario, así
+que la contraseña acaba cifrada con BCrypt, y el NIF y el IBAN con AES-256-GCM.
+
+El separador es el punto y coma, la codificación UTF-8, y la primera fila tiene que ser
+exactamente la de la plantilla, que se descarga desde el propio diálogo.
+
+| Fichero | Columnas |
+|---|---|
+| Empleados | `email;nombre;apellidos;rol;departamento;cargo;nif;iban;fechaContratacion;idioma;activo;password` |
+| Colaboradores | `email;nombre;apellidos;pais;idioma;activo;password` |
+
+- `departamento` va **por nombre**, no por id, y tiene que existir ya en la base.
+- `rol` no aparece en el de colaboradores: lo pone la propia entidad al construirse.
+- `fechaContratacion` en formato `AAAA-MM-DD`. `idioma` es `ES`, `EN` o `CA`, y vacío queda en
+  `ES`. `activo` acepta `true` o `false`, y vacío significa activo.
+- `email`, `nombre`, `password` y, en empleados, `rol` y `departamento` son obligatorios. El
+  resto de columnas puede ir vacío.
+- El tope es de 1000 filas por fichero.
+
+**O entra el fichero completo, o no entra nada.** Primero se revisan todas las filas, y solo si
+no hay ni un error se escribe en la base, dentro de una sola transacción. Si algo falla —un
+departamento que no existe, un correo ya registrado, un NIF repetido dentro del propio fichero,
+una fecha ilegible— la pantalla de informe dice la línea, el campo, el valor que traía y el
+motivo, y no se ha creado ninguna cuenta.
+
+Las reglas no se duplican en ningún sitio: `EmpleadoServiceImpl` y `ColaboradorServiceImpl`
+exponen el mismo `validar...` que usa el formulario, y la importación lo llama fila a fila. Los
+motivos del informe tampoco: el mensaje de cada excepción ya es una clave de traducción.
+
 ## Tests
 
 ```bash
 mvn test
 ```
 
-Son 30 pruebas en cinco clases. `AccesoTest`, `ClientesTest` y `PanelControlTest` levantan
-solo su controlador con `@WebMvcTest`; `PanelServiceTest` prueba el servicio del panel con
-Mockito. Ninguna necesita base de datos ni Docker, y los textos se leen de los `.properties`,
-así que una clave que falte hace fallar la prueba.
+Son 44 pruebas en siete clases. `AccesoTest`, `ClientesTest`, `PanelControlTest` y
+`ImportacionWebTest` levantan solo su controlador con `@WebMvcTest`; `PanelServiceTest` y
+`ImportacionTest` prueban su servicio con Mockito. Ninguna necesita base de datos ni Docker, y
+los textos se leen de los `.properties`, así que una clave que falte hace fallar la prueba.
 
 `TraduccionesTest` no levanta Spring: lee los tres `.properties`, las plantillas y el código,
 y falla si alguna de estas ocho cosas no cuadra.

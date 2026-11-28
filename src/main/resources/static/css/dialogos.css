@@ -44,3 +44,7 @@
     background:radial-gradient(circle at 50% 40%,rgba(139,92,246,.18),rgba(0,0,0,.88) 70%);
     backdrop-filter:blur(6px);
 }
+
+.dlg-confirm input[type=file].inp{width:100%;box-sizing:border-box;padding:8px 10px;font-size:12.5px}
+.dlg-confirm .dlg-plantilla{display:inline-block;margin-top:12px;font-size:12px;color:var(--purple-light);text-decoration:none}
+.dlg-confirm .dlg-plantilla:hover{text-decoration:underline}

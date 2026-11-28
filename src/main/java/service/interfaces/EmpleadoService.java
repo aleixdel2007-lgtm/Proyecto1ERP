@@ -12,6 +12,8 @@ public interface EmpleadoService {
     List<Empleado> listarEmpleados(String texto, Long departamentoId, Rol rol);
     Empleado buscarEmpleadoXId(Long id);
     Empleado guardarEmpleado(Empleado empleado,Long departamentoId,String password);
+    void validarEmpleado(Empleado empleado);
+    Departamento buscarDepartamentoXNombre(String nombre);
     void eliminarEmpleado(Long id);
     List<Departamento> listarDepartamentos();
     ImagenUsuario buscarImagenPerfil(Long empleadoId);

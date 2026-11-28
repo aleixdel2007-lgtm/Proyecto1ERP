@@ -28,8 +28,12 @@
                     <p th:text="#{empleados.intro}">Dar de alta un empleado crea su usuario en la misma operación.</p>
                 </div>
                 <div class="page-actions">
+                    <button type="button" class="btn"
+                            onclick="document.getElementById('dlg-importar').showModal()">
+                        <svg th:replace="~{fragments/iconos :: upload}"></svg> <span th:text="#{importacion.boton}">Importar CSV</span></button>
                     <a class="btn btn-primary" th:href="@{/empleados/nuevo}">
                         <svg th:replace="~{fragments/iconos :: plus}"></svg> <span th:text="#{empleados.nuevo}">Nuevo empleado</span></a>
+                    <th:block th:replace="~{fragments/dialogos :: importarCsv('/empleados/importar', '/empleados/importar/plantilla')}"></th:block>
                 </div>
             </div>
 
