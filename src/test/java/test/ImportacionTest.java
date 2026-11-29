@@ -1,5 +1,6 @@
 package test;
 
+import config.ProgresoImportacion;
 import java.nio.charset.StandardCharsets;
 import model.seguridad.Colaborador;
 import model.seguridad.Departamento;
@@ -38,6 +39,9 @@ class ImportacionTest {
     @Mock
     private ColaboradorService colaboradorService;
 
+    @Mock
+    private ProgresoImportacion progresoImportacion;
+
     @InjectMocks
     private ImportacionCsvServiceImpl importacion;
 
@@ -50,7 +54,7 @@ class ImportacionTest {
 
         Informe informe = importacion.importarEmpleados(csvDeEmpleados(
                 "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026",
-                "luis@luduserp.cat;Luis;Mas;GESTOR_CLIENTES;Marketing;Gestor;;;2026-01-15;ES;true;Ludus2026"));
+                "luis@luduserp.cat;Luis;Mas;GESTOR_CLIENTES;Marketing;Gestor;;;2026-01-15;ES;true;Ludus2026"), null);
 
         assertThat(informe.isProcesado()).isFalse();
         assertThat(informe.creados()).isZero();
@@ -72,7 +76,7 @@ class ImportacionTest {
 
         Informe informe = importacion.importarEmpleados(csvDeEmpleados(
                 "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026",
-                "luis@luduserp.cat;Luis;Mas;GESTOR_CLIENTES;Producto;Gestor;;;2026-01-15;EN;false;Ludus2026"));
+                "luis@luduserp.cat;Luis;Mas;GESTOR_CLIENTES;Producto;Gestor;;;2026-01-15;EN;false;Ludus2026"), null);
 
         assertThat(informe.isProcesado()).isTrue();
         assertThat(informe.creados()).isEqualTo(2);
@@ -87,7 +91,7 @@ class ImportacionTest {
         given(empleadoService.buscarDepartamentoXNombre("Producto")).willReturn(departamento());
 
         importacion.importarEmpleados(csvDeEmpleados(
-                "ana@luduserp.cat;Ana;Puig;ADMIN;Producto;Directora;12345678Z;ES9121000418450200051332;2026-01-15;CA;false;Ludus2026"));
+                "ana@luduserp.cat;Ana;Puig;ADMIN;Producto;Directora;12345678Z;ES9121000418450200051332;2026-01-15;CA;false;Ludus2026"), null);
 
         ArgumentCaptor<Empleado> capturado = ArgumentCaptor.forClass(Empleado.class);
         verify(empleadoService).guardarEmpleado(capturado.capture(), eq(7L), eq("Ludus2026"));
@@ -108,7 +112,7 @@ class ImportacionTest {
     void unaFilaSinContrasenaSeRechaza() {
 
         Informe informe = importacion.importarEmpleados(csvDeEmpleados(
-                "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;"));
+                "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;"), null);
 
         assertThat(informe.isProcesado()).isFalse();
         assertThat(informe.rechazos().get(0).campo()).isEqualTo("password");
@@ -122,7 +126,7 @@ class ImportacionTest {
 
         Informe informe = importacion.importarEmpleados(csvDeEmpleados(
                 "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026",
-                "ANA@luduserp.cat;Ana;Mas;GESTOR_CLIENTES;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026"));
+                "ANA@luduserp.cat;Ana;Mas;GESTOR_CLIENTES;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026"), null);
 
         assertThat(informe.rechazos()).hasSize(1);
         assertThat(informe.rechazos().get(0).linea()).isEqualTo(3);
@@ -137,7 +141,7 @@ class ImportacionTest {
                 .given(empleadoService).validarEmpleado(any());
 
         Informe informe = importacion.importarEmpleados(csvDeEmpleados(
-                "ana@luduserp.cat;Ana;Puig;CLIENTE;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026"));
+                "ana@luduserp.cat;Ana;Puig;CLIENTE;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026"), null);
 
         assertThat(informe.rechazos()).hasSize(1);
         assertThat(informe.rechazos().get(0).campo()).isEqualTo("rol");
@@ -150,7 +154,7 @@ class ImportacionTest {
         MockMultipartFile fichero = new MockMultipartFile("archivo", "empleados.csv", "text/csv",
                 "correo;nombre\nana@luduserp.cat;Ana\n".getBytes(StandardCharsets.UTF_8));
 
-        Informe informe = importacion.importarEmpleados(fichero);
+        Informe informe = importacion.importarEmpleados(fichero, null);
 
         assertThat(informe.isProcesado()).isFalse();
         assertThat(informe.creados()).isZero();
@@ -168,7 +172,7 @@ class ImportacionTest {
     @Test
     void laPlantillaSolaCuadraDeCabeceraPeroNoTraeFilas() {
 
-        Informe informe = importacion.importarEmpleados(fichero(importacion.plantillaEmpleados()));
+        Informe informe = importacion.importarEmpleados(fichero(importacion.plantillaEmpleados()), null);
 
         assertThat(informe.isProcesado()).isFalse();
         assertThat(informe.rechazos().get(0).motivo()).isEqualTo("importacion.error.ficheroVacio");
@@ -180,7 +184,7 @@ class ImportacionTest {
         given(empleadoService.buscarDepartamentoXNombre("Producto")).willReturn(departamento());
 
         Informe informe = importacion.importarEmpleados(fichero(importacion.plantillaEmpleados()
-                + "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026\r\n"));
+                + "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026\r\n"), null);
 
         assertThat(informe.isProcesado()).isTrue();
         assertThat(informe.creados()).isEqualTo(1);
@@ -190,7 +194,7 @@ class ImportacionTest {
     void laPlantillaDeColaboradoresConUnaFilaDebajoSeImporta() {
 
         Informe informe = importacion.importarColaboradores(fichero(importacion.plantillaColaboradores()
-                + "jordi@example.com;Jordi;Bastida;Andorra;CA;true;Ludus2026\r\n"));
+                + "jordi@example.com;Jordi;Bastida;Andorra;CA;true;Ludus2026\r\n"), null);
 
         assertThat(informe.isProcesado()).isTrue();
         assertThat(informe.creados()).isEqualTo(1);
@@ -204,7 +208,7 @@ class ImportacionTest {
                 + "jordi@example.com;Jordi;Bastida;Andorra;CA;true;Ludus2026\n")
                         .getBytes(StandardCharsets.UTF_8));
 
-        Informe informe = importacion.importarColaboradores(fichero);
+        Informe informe = importacion.importarColaboradores(fichero, null);
 
         assertThat(informe.isProcesado()).isTrue();
 
@@ -226,6 +230,39 @@ class ImportacionTest {
         departamento.setNombre("Producto");
 
         return departamento;
+    }
+
+    @Test
+    void laImportacionVaInformandoDeSuAvance() {
+
+        given(empleadoService.buscarDepartamentoXNombre("Producto")).willReturn(departamento());
+
+        importacion.importarEmpleados(csvDeEmpleados(
+                "ana@luduserp.cat;Ana;Puig;GESTOR_PRODUCTOS;Producto;Gestora;;;2026-01-15;ES;true;Ludus2026"), "p-1");
+
+        verify(progresoImportacion).iniciar("p-1", 2, "importacion.fase.comprobando");
+        verify(progresoImportacion).avanzar("p-1", 1, "importacion.fase.comprobando");
+        verify(progresoImportacion).avanzar("p-1", 2, "importacion.fase.creando");
+        verify(progresoImportacion).terminar("p-1");
+    }
+
+    @Test
+    void elAvanceSeCuentaEnPorcentajeYSeOlvidaAlTerminar() {
+
+        ProgresoImportacion progresos = new ProgresoImportacion();
+
+        progresos.iniciar("p-2", 8, "importacion.fase.comprobando");
+
+        assertThat(progresos.consultar("p-2").porcentaje()).isZero();
+
+        progresos.avanzar("p-2", 6, "importacion.fase.creando");
+
+        assertThat(progresos.consultar("p-2").porcentaje()).isEqualTo(75);
+        assertThat(progresos.consultar("p-2").fase()).isEqualTo("importacion.fase.creando");
+
+        progresos.terminar("p-2");
+
+        assertThat(progresos.consultar("p-2")).isNull();
     }
 
     private MockMultipartFile fichero(String texto) {

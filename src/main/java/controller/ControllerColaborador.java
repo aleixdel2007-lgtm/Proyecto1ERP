@@ -142,6 +142,7 @@ public class ControllerColaborador {
     @PostMapping("/admin/colaboradores/importar")
     public String importarColaboradores(
             @RequestParam(value = "archivo", required = false) MultipartFile archivo,
+            @RequestParam(value = "proceso", required = false) String proceso,
             Model model,
             RedirectAttributes flash,
             Locale locale) {
@@ -149,7 +150,7 @@ public class ControllerColaborador {
         Informe informe;
 
         try {
-            informe = importacionCsvService.importarColaboradores(archivo);
+            informe = importacionCsvService.importarColaboradores(archivo, proceso);
 
         } catch (DataIntegrityViolationException e) {
             flash.addFlashAttribute("error",

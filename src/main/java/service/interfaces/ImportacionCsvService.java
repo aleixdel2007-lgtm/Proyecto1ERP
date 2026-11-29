@@ -11,9 +11,9 @@ public interface ImportacionCsvService {
 
     String CABECERA_COLABORADORES = "email;nombre;apellidos;pais;idioma;activo;password";
 
-    Informe importarEmpleados(MultipartFile archivo);
+    Informe importarEmpleados(MultipartFile archivo, String proceso);
 
-    Informe importarColaboradores(MultipartFile archivo);
+    Informe importarColaboradores(MultipartFile archivo, String proceso);
 
     String plantillaEmpleados();
 

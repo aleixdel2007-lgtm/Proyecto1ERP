@@ -210,11 +210,18 @@ departamento que no existe, un correo ya registrado, un NIF repetido dentro del 
 una fecha ilegible— la pantalla de informe dice la línea, el campo, el valor que traía y el
 motivo, y no se ha creado ninguna cuenta.
 
-Mientras el servidor valida y escribe, el diálogo enseña una barra de proceso y deja los
-botones inertes (`js/importacion-csv.js`), para que nadie piense que la pantalla se ha colgado
-ni vuelva a darle a Importar. No es una barra de porcentaje como la del colaborador que sube un
-juego: ahí lo que tarda son los megas del ZIP y `xhr.upload.onprogress` sabe cuántos van; aquí
-el fichero son unos kilobytes y el tiempo se lo lleva el servidor, que no informa de su avance.
+Mientras el servidor trabaja, el diálogo enseña una barra de 0 a 100 y deja los botones
+inertes, para que nadie piense que la pantalla se ha colgado ni vuelva a darle a Importar. **El
+porcentaje es real, no una animación:** el JS se inventa un identificador de proceso y lo manda
+en el formulario, el servicio va contando filas en `ProgresoImportacion`, y el diálogo pregunta
+cada 400 ms por `/admin/importar/progreso`. El trabajo son dos pasadas —comprobar y crear—, así
+que la barra llega a la mitad validando y acaba el resto escribiendo, y el texto de al lado dice
+en cuál va.
+
+No se parece a la subida de un juego, donde el porcentaje lo da `xhr.upload.onprogress`: allí lo
+que tarda son los megas del ZIP, y aquí el CSV son unos kilobytes que suben al instante, así que
+el único que sabe por dónde va es el servidor. El formulario se envía normal, sin XHR; si no hay
+JavaScript no viaja el identificador y no hay barra, pero la importación funciona igual.
 
 Las reglas no se duplican en ningún sitio: `EmpleadoServiceImpl` y `ColaboradorServiceImpl`
 exponen el mismo `validar...` que usa el formulario, y la importación lo llama fila a fila. Los
@@ -226,8 +233,8 @@ motivos del informe tampoco: el mensaje de cada excepción ya es una clave de tr
 mvn test
 ```
 
-Son 46 pruebas en siete clases. `AccesoTest`, `ClientesTest`, `PanelControlTest` y
-`ImportacionWebTest` levantan solo su controlador con `@WebMvcTest`; `PanelServiceTest` y
+Son 49 pruebas en siete clases. `AccesoTest`, `ClientesTest`, `PanelControlTest` y
+`ImportacionWebTest` levantan solo sus controladores con `@WebMvcTest`; `PanelServiceTest` y
 `ImportacionTest` prueban su servicio con Mockito. Ninguna necesita base de datos ni Docker, y
 los textos se leen de los `.properties`, así que una clave que falte hace fallar la prueba.
 
@@ -253,7 +260,7 @@ la aplicación**: si una se rompe, el arranque se para antes de levantar nada.
 ```
 src/main/java/
   application/   la clase main
-  config/        seguridad, WebSocket, cifrado, siembra de datos, tareas programadas
+  config/        seguridad, WebSocket, cifrado, siembra de datos, tareas programadas, avance de las importaciones
   controller/    un controlador por módulo
   service/       interfaces/ e implement/
   dao/           repositorios de Spring Data (JPA y Mongo)

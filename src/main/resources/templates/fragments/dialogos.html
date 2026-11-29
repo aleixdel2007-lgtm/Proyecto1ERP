@@ -67,7 +67,8 @@
 
         <form th:action="@{${accion}}" method="post" enctype="multipart/form-data"
               data-importacion
-              th:attr="data-txt-procesando=#{importacion.procesando}">
+              th:attr="data-txt-procesando=#{importacion.procesando},
+                       data-progreso=@{/admin/importar/progreso}">
 
             <label class="dlg-lbl" th:text="#{importacion.fichero}">Fichero CSV</label>
             <input class="inp" type="file" name="archivo" accept=".csv,text/csv" required>

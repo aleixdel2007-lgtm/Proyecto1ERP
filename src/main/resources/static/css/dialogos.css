@@ -52,7 +52,9 @@
 .dlg-confirm .dlg-hint{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
 .dlg-confirm .dlg-progreso{display:flex;flex-direction:column;gap:7px;margin-top:16px;font-size:12px;color:var(--ink-2)}
 .dlg-confirm .dlg-progreso[hidden]{display:none}
-.dlg-indet{display:block;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-3);position:relative}
-.dlg-indet span{position:absolute;top:0;height:100%;width:35%;border-radius:99px;background:var(--purple-light);animation:dlg-vaiven 1.1s ease-in-out infinite}
-@keyframes dlg-vaiven{from{left:-35%}to{left:100%}}
-@media(prefers-reduced-motion:reduce){.dlg-indet span{animation:none;left:0;width:100%}}
+.dlg-progreso-linea{display:flex;justify-content:space-between;gap:12px}
+.dlg-progreso-pct{font-variant-numeric:tabular-nums;color:var(--muted)}
+.dlg-barra{width:100%;height:8px;border-radius:99px;overflow:hidden;appearance:none;-webkit-appearance:none;border:0;background:var(--surface-3)}
+.dlg-barra::-webkit-progress-bar{background:var(--surface-3)}
+.dlg-barra::-webkit-progress-value{background:var(--purple-light);transition:width .2s linear}
+.dlg-barra::-moz-progress-bar{background:var(--purple-light)}

@@ -4,6 +4,7 @@ import com.opencsv.CSVParserBuilder;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
 import com.opencsv.exceptions.CsvValidationException;
+import config.ProgresoImportacion;
 import exception.email.EmailDuplicadoException;
 import exception.importacion.CampoInvalidoException;
 import exception.nif.NifDuplicadoException;
@@ -34,11 +35,18 @@ import service.interfaces.ImportacionCsvService;
 @Service
 public class ImportacionCsvServiceImpl implements ImportacionCsvService {
 
+    private static final String FASE_COMPROBANDO = "importacion.fase.comprobando";
+
+    private static final String FASE_CREANDO = "importacion.fase.creando";
+
     @Autowired
     private EmpleadoService empleadoService;
 
     @Autowired
     private ColaboradorService colaboradorService;
+
+    @Autowired
+    private ProgresoImportacion progresoImportacion;
 
     private record AltaEmpleado(Empleado empleado, Long departamentoId, String password) {
 
@@ -50,7 +58,7 @@ public class ImportacionCsvServiceImpl implements ImportacionCsvService {
 
     @Override
     @Transactional
-    public Informe importarEmpleados(MultipartFile archivo) {
+    public Informe importarEmpleados(MultipartFile archivo, String proceso) {
 
         List<String[]> filas;
 
@@ -66,22 +74,35 @@ public class ImportacionCsvServiceImpl implements ImportacionCsvService {
         Set<String> emails = new HashSet<>();
         Set<String> nifs = new HashSet<>();
 
-        for (int i = 0; i < filas.size(); i++) {
+        progresoImportacion.iniciar(proceso, filas.size() * 2, FASE_COMPROBANDO);
 
-            try {
-                altas.add(altaDeEmpleado(filas.get(i), emails, nifs));
+        try {
+            for (int i = 0; i < filas.size(); i++) {
 
-            } catch (CampoInvalidoException e) {
-                rechazos.add(new Rechazo(i + 2, e.getCampo(), e.getValor(), e.getMessage()));
+                try {
+                    altas.add(altaDeEmpleado(filas.get(i), emails, nifs));
+
+                } catch (CampoInvalidoException e) {
+                    rechazos.add(new Rechazo(i + 2, e.getCampo(), e.getValor(), e.getMessage()));
+                }
+
+                progresoImportacion.avanzar(proceso, i + 1, FASE_COMPROBANDO);
             }
-        }
 
-        if (!rechazos.isEmpty()) {
-            return new Informe(filas.size(), 0, rechazos);
-        }
+            if (!rechazos.isEmpty()) {
+                return new Informe(filas.size(), 0, rechazos);
+            }
 
-        for (AltaEmpleado alta : altas) {
-            empleadoService.guardarEmpleado(alta.empleado(), alta.departamentoId(), alta.password());
+            for (int i = 0; i < altas.size(); i++) {
+
+                AltaEmpleado alta = altas.get(i);
+
+                empleadoService.guardarEmpleado(alta.empleado(), alta.departamentoId(), alta.password());
+                progresoImportacion.avanzar(proceso, filas.size() + i + 1, FASE_CREANDO);
+            }
+
+        } finally {
+            progresoImportacion.terminar(proceso);
         }
 
         return new Informe(filas.size(), altas.size(), rechazos);
@@ -89,7 +110,7 @@ public class ImportacionCsvServiceImpl implements ImportacionCsvService {
 
     @Override
     @Transactional
-    public Informe importarColaboradores(MultipartFile archivo) {
+    public Informe importarColaboradores(MultipartFile archivo, String proceso) {
 
         List<String[]> filas;
 
@@ -104,22 +125,35 @@ public class ImportacionCsvServiceImpl implements ImportacionCsvService {
         List<AltaColaborador> altas = new ArrayList<>();
         Set<String> emails = new HashSet<>();
 
-        for (int i = 0; i < filas.size(); i++) {
+        progresoImportacion.iniciar(proceso, filas.size() * 2, FASE_COMPROBANDO);
 
-            try {
-                altas.add(altaDeColaborador(filas.get(i), emails));
+        try {
+            for (int i = 0; i < filas.size(); i++) {
 
-            } catch (CampoInvalidoException e) {
-                rechazos.add(new Rechazo(i + 2, e.getCampo(), e.getValor(), e.getMessage()));
+                try {
+                    altas.add(altaDeColaborador(filas.get(i), emails));
+
+                } catch (CampoInvalidoException e) {
+                    rechazos.add(new Rechazo(i + 2, e.getCampo(), e.getValor(), e.getMessage()));
+                }
+
+                progresoImportacion.avanzar(proceso, i + 1, FASE_COMPROBANDO);
             }
-        }
 
-        if (!rechazos.isEmpty()) {
-            return new Informe(filas.size(), 0, rechazos);
-        }
+            if (!rechazos.isEmpty()) {
+                return new Informe(filas.size(), 0, rechazos);
+            }
 
-        for (AltaColaborador alta : altas) {
-            colaboradorService.guardarColaborador(alta.colaborador(), alta.password());
+            for (int i = 0; i < altas.size(); i++) {
+
+                AltaColaborador alta = altas.get(i);
+
+                colaboradorService.guardarColaborador(alta.colaborador(), alta.password());
+                progresoImportacion.avanzar(proceso, filas.size() + i + 1, FASE_CREANDO);
+            }
+
+        } finally {
+            progresoImportacion.terminar(proceso);
         }
 
         return new Informe(filas.size(), altas.size(), rechazos);
