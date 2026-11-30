@@ -13,6 +13,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import model.catalogo.Pegi;
 import model.catalogo.Categoria;
 import model.catalogo.ImagenVideojuego;
 import model.catalogo.Plataforma;
@@ -46,30 +47,33 @@ public class TiendaServiceImpl implements TiendaService {
 
     @Override
     public List<Videojuego> listarCatalogo(String texto, Long categoriaId, Long plataformaId,
-                                           BigDecimal precioMin, BigDecimal precioMax, String orden) {
+                                           BigDecimal precioMin, BigDecimal precioMax, String orden,
+                                           Pegi pegi) {
 
         List<Videojuego> filtrados = videojuegoDao.listarCatalogoTienda(
-                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax, pegi);
 
         return ordenar(conClasificacion(filtrados), orden);
     }
 
     @Override
     public List<Videojuego> listarOfertas(String texto, Long categoriaId, Long plataformaId,
-                                          BigDecimal precioMin, BigDecimal precioMax, String orden) {
+                                          BigDecimal precioMin, BigDecimal precioMax, String orden,
+                                          Pegi pegi) {
 
         List<Videojuego> filtrados = videojuegoDao.listarOfertasTienda(
-                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax, pegi);
 
         return ordenar(conClasificacion(filtrados), orden);
     }
 
     @Override
     public List<Videojuego> listarColaboraciones(String texto, Long categoriaId, Long plataformaId,
-                                                 BigDecimal precioMin, BigDecimal precioMax, String orden) {
+                                                 BigDecimal precioMin, BigDecimal precioMax, String orden,
+                                                 Pegi pegi) {
 
         List<Videojuego> filtrados = videojuegoDao.listarColaboracionesTienda(
-                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax);
+                normalizarTexto(texto), categoriaId, plataformaId, precioMin, precioMax, pegi);
 
         return ordenar(conClasificacion(filtrados), orden);
     }

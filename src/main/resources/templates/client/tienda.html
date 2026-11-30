@@ -80,6 +80,16 @@
                 </div>
             </div>
             <div class="fld">
+                <label th:text="#{tienda.filtro.pegi}">PEGI</label>
+                <select class="inp" name="pegi">
+                    <option value="" th:text="#{tienda.filtro.todos}">Todos</option>
+                    <option th:each="p : ${pegis}"
+                            th:value="${p}"
+                            th:text="${p.edad}"
+                            th:selected="${pegi != null and pegi == p}">16</option>
+                </select>
+            </div>
+            <div class="fld">
                 <label th:text="#{tienda.filtro.ordenar}">Ordenar</label>
                 <select class="inp" name="orden">
                     <option value="" th:text="#{tienda.filtro.ordenTitulo}">Título</option>
@@ -166,19 +176,19 @@
                 <a class="pg" th:classappend="${actual == 0} ? 'off' : ''"
                    th:href="@{${ruta}(texto=${texto}, categoriaId=${categoriaId},
                                       plataformaId=${plataformaId}, precioMin=${precioMin},
-                                      precioMax=${precioMax}, orden=${orden},
+                                      precioMax=${precioMax}, orden=${orden}, pegi=${pegi},
                                       pagina=${actual - 1})}">&lsaquo;</a>
                 <a class="pg" th:each="i : ${#numbers.sequence(0, paginas - 1)}"
                    th:classappend="${i == actual} ? 'on' : ''"
                    th:text="${i + 1}"
                    th:href="@{${ruta}(texto=${texto}, categoriaId=${categoriaId},
                                       plataformaId=${plataformaId}, precioMin=${precioMin},
-                                      precioMax=${precioMax}, orden=${orden},
+                                      precioMax=${precioMax}, orden=${orden}, pegi=${pegi},
                                       pagina=${i})}">1</a>
                 <a class="pg" th:classappend="${actual >= paginas - 1} ? 'off' : ''"
                    th:href="@{${ruta}(texto=${texto}, categoriaId=${categoriaId},
                                       plataformaId=${plataformaId}, precioMin=${precioMin},
-                                      precioMax=${precioMax}, orden=${orden},
+                                      precioMax=${precioMax}, orden=${orden}, pegi=${pegi},
                                       pagina=${actual + 1})}">&rsaquo;</a>
             </div>
         </div>

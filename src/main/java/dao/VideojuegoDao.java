@@ -3,6 +3,7 @@ package dao;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import model.catalogo.Pegi;
 import model.catalogo.Videojuego;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -105,12 +106,14 @@ public interface VideojuegoDao extends JpaRepository<Videojuego, Long> {
             + "and (:plataformaId is null or p.id = :plataformaId) "
             + "and (:precioMin is null or coalesce(v.precioDescuento, v.precio) >= :precioMin) "
             + "and (:precioMax is null or coalesce(v.precioDescuento, v.precio) <= :precioMax) "
+            + "and (:pegi is null or v.pegi = :pegi) "
             + "order by v.titulo")
     List<Videojuego> listarCatalogoTienda(@Param("texto") String texto,
             @Param("categoriaId") Long categoriaId,
             @Param("plataformaId") Long plataformaId,
             @Param("precioMin") BigDecimal precioMin,
-            @Param("precioMax") BigDecimal precioMax);
+            @Param("precioMax") BigDecimal precioMax,
+            @Param("pegi") Pegi pegi);
 
     @Query("select distinct v from Videojuego v "
             + "left join fetch v.proveedor "
@@ -125,12 +128,14 @@ public interface VideojuegoDao extends JpaRepository<Videojuego, Long> {
             + "and (:plataformaId is null or p.id = :plataformaId) "
             + "and (:precioMin is null or coalesce(v.precioDescuento, v.precio) >= :precioMin) "
             + "and (:precioMax is null or coalesce(v.precioDescuento, v.precio) <= :precioMax) "
+            + "and (:pegi is null or v.pegi = :pegi) "
             + "order by v.titulo")
     List<Videojuego> listarOfertasTienda(@Param("texto") String texto,
             @Param("categoriaId") Long categoriaId,
             @Param("plataformaId") Long plataformaId,
             @Param("precioMin") BigDecimal precioMin,
-            @Param("precioMax") BigDecimal precioMax);
+            @Param("precioMax") BigDecimal precioMax,
+            @Param("pegi") Pegi pegi);
 
     @Query("select distinct v from Videojuego v "
             + "left join fetch v.proveedor "
@@ -144,12 +149,14 @@ public interface VideojuegoDao extends JpaRepository<Videojuego, Long> {
             + "and (:plataformaId is null or p.id = :plataformaId) "
             + "and (:precioMin is null or coalesce(v.precioDescuento, v.precio) >= :precioMin) "
             + "and (:precioMax is null or coalesce(v.precioDescuento, v.precio) <= :precioMax) "
+            + "and (:pegi is null or v.pegi = :pegi) "
             + "order by v.titulo")
     List<Videojuego> listarColaboracionesTienda(@Param("texto") String texto,
             @Param("categoriaId") Long categoriaId,
             @Param("plataformaId") Long plataformaId,
             @Param("precioMin") BigDecimal precioMin,
-            @Param("precioMax") BigDecimal precioMax);
+            @Param("precioMax") BigDecimal precioMax,
+            @Param("pegi") Pegi pegi);
 
     /*
      * La ficha que abre un cliente, con el proveedor, el colaborador y las dos N:M cargados.

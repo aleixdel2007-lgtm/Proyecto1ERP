@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import model.catalogo.Pegi;
 import model.catalogo.ImagenVideojuego;
 import model.catalogo.TipoImagen;
 import model.catalogo.Videojuego;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import service.interfaces.ClienteService;
 import service.interfaces.TiendaService;
 import service.interfaces.ValoracionService;
+import service.interfaces.VideojuegoService;
 
 @Controller
 @RequestMapping("/tienda")
@@ -27,6 +29,7 @@ public class ControllerTienda {
     private final TiendaService tiendaService;
     private final ValoracionService valoracionService;
     private final ClienteService clienteService;
+    private final VideojuegoService videojuegoService;
 
     // Las tres vistas del listado (catalogo, ofertas, colaboraciones) comparten filtros y plantilla
     @GetMapping
@@ -37,12 +40,13 @@ public class ControllerTienda {
             @RequestParam(required = false) BigDecimal precioMin,
             @RequestParam(required = false) BigDecimal precioMax,
             @RequestParam(required = false) String orden,
+            @RequestParam(required = false) Pegi pegi,
             @RequestParam(defaultValue = "0") int pagina,
             Model model) {
 
         return cargarListado(model, "catalogo", "/tienda",
-                tiendaService.listarCatalogo(texto, categoriaId, plataformaId, precioMin, precioMax, orden),
-                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pagina);
+                tiendaService.listarCatalogo(texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi),
+                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi, pagina);
     }
 
     @GetMapping("/ofertas")
@@ -53,12 +57,13 @@ public class ControllerTienda {
             @RequestParam(required = false) BigDecimal precioMin,
             @RequestParam(required = false) BigDecimal precioMax,
             @RequestParam(required = false) String orden,
+            @RequestParam(required = false) Pegi pegi,
             @RequestParam(defaultValue = "0") int pagina,
             Model model) {
 
         return cargarListado(model, "ofertas", "/tienda/ofertas",
-                tiendaService.listarOfertas(texto, categoriaId, plataformaId, precioMin, precioMax, orden),
-                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pagina);
+                tiendaService.listarOfertas(texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi),
+                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi, pagina);
     }
 
     @GetMapping("/colaboraciones")
@@ -69,18 +74,20 @@ public class ControllerTienda {
             @RequestParam(required = false) BigDecimal precioMin,
             @RequestParam(required = false) BigDecimal precioMax,
             @RequestParam(required = false) String orden,
+            @RequestParam(required = false) Pegi pegi,
             @RequestParam(defaultValue = "0") int pagina,
             Model model) {
 
         return cargarListado(model, "colaboraciones", "/tienda/colaboraciones",
-                tiendaService.listarColaboraciones(texto, categoriaId, plataformaId, precioMin, precioMax, orden),
-                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pagina);
+                tiendaService.listarColaboraciones(texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi),
+                texto, categoriaId, plataformaId, precioMin, precioMax, orden, pegi, pagina);
     }
 
     // Rellena el modelo del listado; "vista" y "ruta" dicen a la plantilla en cual de las tres esta
     private String cargarListado(Model model, String vista, String ruta, List<Videojuego> videojuegos,
                                  String texto, Long categoriaId, Long plataformaId,
-                                 BigDecimal precioMin, BigDecimal precioMax, String orden, int pagina) {
+                                 BigDecimal precioMin, BigDecimal precioMax, String orden,
+                                 Pegi pegi, int pagina) {
 
         model.addAttribute("videojuegos", videojuegos);
         model.addAttribute("portadas", tiendaService.listarPortadas(videojuegos));
@@ -89,6 +96,7 @@ public class ControllerTienda {
 
         model.addAttribute("categorias", tiendaService.listarCategorias());
         model.addAttribute("plataformas", tiendaService.listarPlataformas());
+        model.addAttribute("pegis", videojuegoService.listarPegis());
 
         // Filtros y pagina de vuelta, para que sigan marcados
         model.addAttribute("texto", texto);
@@ -97,6 +105,7 @@ public class ControllerTienda {
         model.addAttribute("precioMin", precioMin);
         model.addAttribute("precioMax", precioMax);
         model.addAttribute("orden", orden);
+        model.addAttribute("pegi", pegi);
         model.addAttribute("pagina", Math.max(0, pagina));
 
         return "client/tienda";
