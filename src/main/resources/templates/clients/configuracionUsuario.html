@@ -142,10 +142,13 @@
 
                             <div class="frow">
                                 <label for="pais" th:text="#{perfil.pais}">País</label>
-                                <input class="inp" type="text" id="pais" name="pais" autocomplete="country-name"
-                                       th:value="${cliente.pais}" readonly>
-                                <span class="hint" th:text="#{perfil.pais.hint}">El país no se puede cambiar.</span>
-
+                                <select class="inp" id="pais" name="pais" autocomplete="country-name">
+                                    <option value="" th:text="#{perfil.selecciona}">Selecciona…</option>
+                                    <option th:each="p : ${paises}"
+                                            th:value="${p.nombre}"
+                                            th:text="${p.nombre}"
+                                            th:selected="${p.nombre == cliente.pais}">España</option>
+                                </select>
                             </div>
 
                             <div class="frow wide"><div class="sect-label"
@@ -160,8 +163,7 @@
                             <div class="frow">
                                 <label for="ciudad" th:text="#{perfil.ciudad}">Ciudad</label>
                                 <input class="inp" type="text" id="ciudad" name="ciudad" autocomplete="address-level2"
-                                       th:value="${cliente.ciudad}" readonly>
-                                <span class="hint" th:text="#{perfil.ciudad.hint}">La ciudad no se puede cambiar.</span>
+                                       th:value="${cliente.ciudad}" maxlength="80">
                             </div>
 
                             <div class="frow wide">

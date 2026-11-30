@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.Locale;
 import model.seguridad.Cliente;
 import model.seguridad.Idioma;
+import model.seguridad.Paises;
 import model.seguridad.Usuario;
 import org.springframework.context.MessageSource;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -49,6 +50,7 @@ public class ControllerPerfil {
         model.addAttribute("cliente", usuario instanceof Cliente c ? c : null);
         model.addAttribute("imagen", usuarioService.buscarImagenPerfil(usuario.getId()));
         model.addAttribute("idiomas", Idioma.values());
+        model.addAttribute("paises", Paises.values());
         return "clients/configuracionUsuario";
     }
 
