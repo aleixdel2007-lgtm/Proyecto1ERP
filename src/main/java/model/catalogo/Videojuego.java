@@ -1,5 +1,6 @@
 package model.catalogo;
 
+import config.PegiConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -50,7 +51,8 @@ public class Videojuego {
     private LocalDate fechaLanzamiento;
 
     @Column(name = "pegi", nullable = false)
-    private int pegi;
+    @Convert(converter = PegiConverter.class)
+    private Pegi pegi;
 
     @Column(name = "activo", nullable = false)
     private boolean activo = true;

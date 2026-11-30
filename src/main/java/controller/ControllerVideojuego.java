@@ -226,6 +226,7 @@ public class ControllerVideojuego {
         model.addAttribute("proveedores", videojuegoService.listarProveedoresActivos());
         model.addAttribute("categorias", videojuegoService.listarCategorias());
         model.addAttribute("plataformas", videojuegoService.listarPlataformas());
+        model.addAttribute("pegis", videojuegoService.listarPegis());
 
         model.addAttribute("proveedorId", proveedorId);
         model.addAttribute("categoriasMarcadas", categoriasMarcadas);

@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import model.aprovisionamiento.Proveedor;
+import model.catalogo.Pegi;
 import model.catalogo.Categoria;
 import model.catalogo.ImagenVideojuego;
 import model.catalogo.Plataforma;
@@ -41,8 +42,6 @@ import service.interfaces.VideojuegoService;
 
 @Service
 public class VideojuegoServiceImpl implements VideojuegoService {
-
-    private static final List<Integer> PEGI_VALIDOS = List.of(3, 7, 12, 16, 18);
 
     private static final int MAXIMO_CAPTURAS = 4;
 
@@ -224,7 +223,7 @@ public class VideojuegoServiceImpl implements VideojuegoService {
             throw new IllegalArgumentException("videojuegos.error.precioObligatorio");
         }
 
-        if (!PEGI_VALIDOS.contains(videojuego.getPegi())) {
+        if (videojuego.getPegi() == null) {
             throw new IllegalArgumentException("videojuegos.error.pegiInvalido");
         }
 
@@ -453,7 +452,7 @@ public class VideojuegoServiceImpl implements VideojuegoService {
             throw new IllegalArgumentException("colab.error.descripcionObligatoria");
         }
 
-        if (pegi == null || !listarPegis().contains(pegi)) {
+        if (Pegi.desdeNombre(pegi) == null) {
             throw new IllegalArgumentException("colab.error.pegiInvalido");
         }
 
@@ -505,7 +504,7 @@ public class VideojuegoServiceImpl implements VideojuegoService {
         Videojuego videojuego = new Videojuego();
         videojuego.setTitulo(titulo.trim());
         videojuego.setSinopsis(sinopsis.trim());
-        videojuego.setPegi(Integer.parseInt(pegi));
+        videojuego.setPegi(Pegi.desdeNombre(pegi));
         videojuego.setColaborador(colaborador);
         videojuego.setCategorias(buscarCategorias(categoriaIds));
         videojuego.setPlataformas(buscarPlataformas(plataformaIds));
@@ -547,13 +546,8 @@ public class VideojuegoServiceImpl implements VideojuegoService {
     }
 
     @Override
-    public List<String> listarPegis() {
-        List<String> pegis = new ArrayList<>();
-
-        for (Integer pegi : PEGI_VALIDOS) {
-            pegis.add(String.valueOf(pegi));
-        }
-        return pegis;
+    public List<Pegi> listarPegis() {
+        return List.of(Pegi.values());
     }
 
     @Override
@@ -608,7 +602,7 @@ public class VideojuegoServiceImpl implements VideojuegoService {
 
         videojuego.setTitulo(titulo.trim());
         videojuego.setSinopsis(sinopsis.trim());
-        videojuego.setPegi(Integer.parseInt(pegi));
+        videojuego.setPegi(Pegi.desdeNombre(pegi));
         videojuego.setCategorias(buscarCategorias(categoriaIds));
         videojuego.setPlataformas(buscarPlataformas(plataformaIds));
         videojuego.setActivo(false);

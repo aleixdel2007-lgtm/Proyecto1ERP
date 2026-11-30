@@ -3,6 +3,7 @@ package config;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import model.aprovisionamiento.Proveedor;
+import model.catalogo.Pegi;
 import model.catalogo.Categoria;
 import model.catalogo.Plataforma;
 import model.catalogo.Videojuego;
@@ -105,45 +106,45 @@ public class DatosIniciales implements CommandLineRunner {
         // Juegos del distribuidor (con proveedor y sin colaborador)
         Videojuego eclipse = videojuego("Eclipse Protocol",
                 "RPG tactico por turnos en una estacion orbital a la deriva: cada decision gasta oxigeno.",
-                iberia, null, "59.99", "44.99", 16, LocalDate.of(2026, 3, 14),
+                iberia, null, "59.99", "44.99", Pegi.PEGI_16, LocalDate.of(2026, 3, 14),
                 List.of("RPG", "ESTRATEGIA"), List.of("PC"));
         videojuego("Neon Drifter",
                 "Carreras nocturnas por una ciudad infinita, sin frenos y con la radio puesta.",
-                rheinspiel, null, "24.99", null, 7, LocalDate.of(2025, 11, 2),
+                rheinspiel, null, "24.99", null, Pegi.PEGI_7, LocalDate.of(2025, 11, 2),
                 List.of("CARRERAS"), List.of("PC", "NSW"));
         Videojuego ashen = videojuego("Ashen Crown",
                 "Accion medieval en un reino que se cae a pedazos y una corona que nadie quiere.",
-                albion, null, "69.99", null, 18, LocalDate.of(2026, 6, 20),
+                albion, null, "69.99", null, Pegi.PEGI_18, LocalDate.of(2026, 6, 20),
                 List.of("ACCION", "AVENTURA"), List.of("PS5", "XSX"));
         Videojuego mycelium = videojuego("Mycelium",
                 "Aventura contemplativa bajo tierra: el bosque crece mientras tu duermes.",
-                rheinspiel, null, "19.99", "14.99", 12, LocalDate.of(2026, 1, 30),
+                rheinspiel, null, "19.99", "14.99", Pegi.PEGI_12, LocalDate.of(2026, 1, 30),
                 List.of("INDIE", "AVENTURA"), List.of("NSW"));
         Videojuego orbital = videojuego("Orbital Foundry",
                 "Simulador de fabrica en orbita baja. Si la cadena se para, el turno se acaba.",
-                kanal, null, "39.99", "34.99", 3, LocalDate.of(2025, 9, 12),
+                kanal, null, "39.99", "34.99", Pegi.PEGI_3, LocalDate.of(2025, 9, 12),
                 List.of("SIMULACION"), List.of("PC"));
         Videojuego lastSignal = videojuego("Last Signal",
                 "Terror en una estacion de radio aislada. La senal responde, y no deberia.",
-                iberia, null, "29.99", null, 18, LocalDate.of(2026, 4, 4),
+                iberia, null, "29.99", null, Pegi.PEGI_18, LocalDate.of(2026, 4, 4),
                 List.of("TERROR"), List.of("PC", "XSX"));
         videojuego("Ironline Tactics",
                 "Estrategia por turnos con trenes blindados y muy pocos raíles.",
-                albion, null, "39.99", null, 12, LocalDate.of(2026, 2, 18),
+                albion, null, "39.99", null, Pegi.PEGI_12, LocalDate.of(2026, 2, 18),
                 List.of("ESTRATEGIA"), List.of("PC"));
 
         // Juegos de colaboradores (sin proveedor)
         videojuego("Dust Harbour",
                 "Un puerto abandonado, una linterna y catorce minutos de bateria.",
-                null, jordi, "0.00", null, 12, LocalDate.of(2026, 10, 15),
+                null, jordi, "0.00", null, Pegi.PEGI_12, LocalDate.of(2026, 10, 15),
                 List.of("AVENTURA"), List.of("PC"));
         videojuego("Hollow Transit",
                 "Metro subterraneo, vagones vacios y algo que cambia de anden cuando no miras.",
-                null, aina, "0.00", null, 7, LocalDate.of(2026, 10, 27),
+                null, aina, "0.00", null, Pegi.PEGI_7, LocalDate.of(2026, 10, 27),
                 List.of("INDIE", "TERROR"), List.of("PC"));
         Videojuego nightjar = videojuego("Nightjar",
                 "Puzles cortos de logica nocturna, uno por cada noche del mes.",
-                null, victor, "2.99", "1.99", 3, LocalDate.of(2026, 9, 30),
+                null, victor, "2.99", "1.99", Pegi.PEGI_3, LocalDate.of(2026, 9, 30),
                 List.of("PUZZLE"), List.of("PC"));
 
         // Claves ya vendidas: forman la biblioteca de cada cliente
@@ -259,7 +260,7 @@ public class DatosIniciales implements CommandLineRunner {
     // Un juego tiene proveedor (distribuidor) o colaborador, nunca los dos
     private Videojuego videojuego(String titulo, String sinopsis, Proveedor proveedor,
                                   Colaborador colaborador, String precio, String precioDescuento,
-                                  int pegi, LocalDate fechaLanzamiento,
+                                  Pegi pegi, LocalDate fechaLanzamiento,
                                   List<String> categorias, List<String> plataformas) {
         Videojuego v = new Videojuego();
         v.setTitulo(titulo);

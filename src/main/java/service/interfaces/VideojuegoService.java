@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import model.aprovisionamiento.Proveedor;
+import model.catalogo.Pegi;
 import model.catalogo.Categoria;
 import model.catalogo.ImagenVideojuego;
 import model.catalogo.Plataforma;
@@ -48,7 +49,7 @@ public interface VideojuegoService {
     List<Categoria> listarCategorias();
 
     List<Plataforma> listarPlataformas();
-    List<String> listarPegis();
+    List<Pegi> listarPegis();
 
     // Valida la ficha que rellena un colaborador. Lanza IllegalArgumentException con el
     // mensaje que ve el usuario si algo no cuadra; no guarda nada

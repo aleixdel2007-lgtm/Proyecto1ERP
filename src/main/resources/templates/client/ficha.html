@@ -48,7 +48,7 @@
                     <img id="galeriaPrincipal"
                          th:src="@{${principal.ruta}}"
                          th:alt="${principal.textoAlternativo != null ? principal.textoAlternativo : videojuego.titulo}">
-                    <span class="pegi" th:text="'PEGI ' + ${videojuego.pegi}">PEGI 16</span>
+                    <span class="pegi" th:text="'PEGI ' + ${videojuego.pegi.edad}">PEGI 16</span>
                 </div>
 
                 <div class="gal-main vacia" th:if="${principal == null}" th:text="#{ficha.sinPortada}">
@@ -78,7 +78,7 @@
                     <div class="row wrap">
                         <span class="chip" th:each="c : ${videojuego.categorias}" th:text="${c.nombre}">RPG</span>
                         <span class="chip" th:each="p : ${videojuego.plataformas}" th:text="${p.nombre}">PC</span>
-                        <span class="chip" th:text="'PEGI ' + ${videojuego.pegi}">PEGI 16</span>
+                        <span class="chip" th:text="'PEGI ' + ${videojuego.pegi.edad}">PEGI 16</span>
                         <span class="chip" th:if="${videojuego.fechaLanzamiento != null}"
                               th:text="${#temporals.format(videojuego.fechaLanzamiento, 'dd/MM/yyyy')}">14/03/2026</span>
                     </div>

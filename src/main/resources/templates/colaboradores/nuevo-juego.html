@@ -53,8 +53,8 @@
                             <label for="pegi"><th:block th:text="#{colab.f.pegi}">Clasificación PEGI</th:block> <span class="req">*</span></label>
                             <select class="inp" id="pegi" name="pegi" required>
                                 <option th:each="p : ${pegis}"
-                                        th:value="${p}" th:text="${p}"
-                                        th:selected="${p == pegi}">7</option>
+                                        th:value="${p}" th:text="${p.edad}"
+                                        th:selected="${p.name() == pegi}">7</option>
                             </select>
                         </div>
 

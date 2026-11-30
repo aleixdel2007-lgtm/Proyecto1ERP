@@ -71,10 +71,10 @@
                         <div class="frow">
                             <label for="pegi"><th:block th:text="#{colab.f.pegi}">Clasificación PEGI</th:block> <span class="req">*</span></label>
                             <select class="inp" id="pegi" name="pegi" required>
-                                <option th:each="p : ${pegis}" th:value="${p}" th:text="${p}"
+                                <option th:each="p : ${pegis}" th:value="${p}" th:text="${p.edad}"
                                         th:selected="${pegi != null}
-                                                   ? ${p == pegi}
-                                                   : ${p == #strings.toString(juego.pegi)}">7</option>
+                                                   ? ${p.name() == pegi}
+                                                   : ${p == juego.pegi}">7</option>
                             </select>
                         </div>
 

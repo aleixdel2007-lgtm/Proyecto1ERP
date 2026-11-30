@@ -62,7 +62,7 @@
                                         ·
                                         <span th:each="p, it : ${j.plataformas}"
                                               th:text="${p.nombre} + (${it.last} ? '' : ', ')">PC</span>
-                                        · PEGI <span th:text="${j.pegi}">7</span>
+                                        · PEGI <span th:text="${j.pegi.edad}">7</span>
                                     </div>
                                 </div>
                             </div>

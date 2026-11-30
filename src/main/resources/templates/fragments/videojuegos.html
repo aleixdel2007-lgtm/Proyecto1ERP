@@ -50,7 +50,7 @@
         <span class="chip" th:each="p : ${v.plataformas}" th:text="${p.nombre}">PC</span>
         <span class="muted" th:if="${v.plataformas.isEmpty()}">—</span>
     </td>
-    <td class="num" th:text="${v.pegi}">16</td>
+    <td class="num" th:text="${v.pegi.edad}">16</td>
     <td class="num">
         <b th:text="${#numbers.formatDecimal(
                 v.precioDescuento != null ? v.precioDescuento : v.precio,

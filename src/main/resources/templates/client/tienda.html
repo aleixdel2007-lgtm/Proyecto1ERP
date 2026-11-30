@@ -122,7 +122,7 @@
                     <span class="cover">
                         <img th:src="${portadas[v.id] != null} ? @{${portadas[v.id]}} : @{/img/no-cover.jpg}"
                              th:alt="${v.titulo}">
-                        <span class="pegi" th:text="'PEGI ' + ${v.pegi}">PEGI 16</span>
+                        <span class="pegi" th:text="'PEGI ' + ${v.pegi.edad}">PEGI 16</span>
                         <span class="off" th:if="${v.precioDescuento != null}" th:text="#{tienda.oferta}">OFERTA</span>
                     </span>
 

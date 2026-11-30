@@ -49,7 +49,7 @@
                         <img th:src="${portadas[c.videojuego.id] != null}
                                      ? @{${portadas[c.videojuego.id]}} : @{/img/placeholder.webp}"
                              th:alt="${c.videojuego.titulo}">
-                        <span class="pegi" th:text="'PEGI ' + ${c.videojuego.pegi}">PEGI 16</span>
+                        <span class="pegi" th:text="'PEGI ' + ${c.videojuego.pegi.edad}">PEGI 16</span>
                     </span>
                 </a>
 
