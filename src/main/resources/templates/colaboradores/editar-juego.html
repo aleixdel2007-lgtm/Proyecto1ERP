@@ -24,7 +24,6 @@
     <div class="page-head">
         <div>
             <h1 th:text="${juego.titulo}">Hollow Transit</h1>
-            <p th:text="#{colab.editar.intro}">Cambia lo que necesites y guarda. Lo que dejes vacío se queda como está.</p>
         </div>
         <div class="page-actions">
             <span class="badge" th:classappend="${juego.activo} ? 'b-good' : 'b-mute'"
@@ -113,7 +112,6 @@
             <div class="card">
                 <div class="card-head">
                     <h3 th:text="#{colab.arch.titulo}">El archivo del juego</h3>
-                    <span class="hint" th:text="#{colab.arch.hint}">Solo si quieres publicar una versión nueva</span>
                 </div>
                 <div class="card-body stack">
 

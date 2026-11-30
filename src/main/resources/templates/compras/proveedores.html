@@ -82,7 +82,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(proveedores)}">
                         <h4 th:text="#{proveedores.vacio}">Todavía no hay proveedores</h4>
-                        <p class="hint" th:text="#{proveedores.vacio.hint}">Crea el primero.</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(proveedores)}">

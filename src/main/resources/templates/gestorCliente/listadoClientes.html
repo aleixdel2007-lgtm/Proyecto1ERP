@@ -23,7 +23,6 @@
                     <div class="page-head">
                         <div>
                             <h1 th:text="#{panel.menu.clientes}">Clientes</h1>
-                            <p th:text="#{clientes.intro}">El gestor de clientes puede consultar, activar o inactivar clientes.</p>
                         </div>
                     </div>
 
@@ -72,7 +71,6 @@
 
                             <div class="empty" th:if="${#lists.isEmpty(clientes)}">
                                 <h4 th:text="#{clientes.vacio}">No hay clientes</h4>
-                                <p class="hint" th:text="#{clientes.vacio.hint}">Todavía no se ha registrado ninguno.</p>
                             </div>
 
                             <div class="tbl-wrap" th:unless="${#lists.isEmpty(clientes)}">

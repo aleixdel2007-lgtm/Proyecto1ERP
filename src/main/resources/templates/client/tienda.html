@@ -23,12 +23,6 @@
         <div>
             <h1 th:text="${esOfertas} ? #{navbar.ofertas}
                        : (${esColaboraciones} ? #{navbar.colaboraciones} : #{navbar.catalogo})">Catálogo</h1>
-            <p th:unless="${esOfertas or esColaboraciones}" th:text="#{tienda.intro.catalogo}">Los juegos que puedes comprar ahora
-                mismo. Un juego retirado no aparece aquí aunque sepas su dirección.</p>
-            <p th:if="${esOfertas}" th:text="#{tienda.intro.ofertas}">Solo los juegos rebajados. Se cobra el precio con descuento, y al
-                lado sale tachado el estándar.</p>
-            <p th:if="${esColaboraciones}" th:text="#{tienda.intro.colaboraciones}">Lo que publican los compañeros con cuenta en LudusERP. Se
-                descargan desde tu biblioteca, con la clave como prueba de que son tuyos.</p>
         </div>
     </div>
 
@@ -109,16 +103,11 @@
                 <h4 th:unless="${esOfertas or esColaboraciones}" th:text="#{tienda.vacio.catalogo}">No hay ningún juego que encaje</h4>
                 <h4 th:if="${esOfertas}" th:text="#{tienda.vacio.ofertas}">Ahora mismo no hay ofertas</h4>
                 <h4 th:if="${esColaboraciones}" th:text="#{tienda.vacio.colaboraciones}">Todavía no hay juegos de colaboradores</h4>
-                <p class="hint" th:unless="${esOfertas or esColaboraciones}" th:text="#{tienda.vacio.catalogo.hint}">Prueba a quitar algún filtro.</p>
-                <p class="hint" th:if="${esOfertas}" th:text="#{tienda.vacio.ofertas.hint}">Cuando un juego se rebaje, aparecerá aquí.</p>
-                <p class="hint" th:if="${esColaboraciones}" th:text="#{tienda.vacio.colaboraciones.hint}">Aparecerán aquí en cuanto el primero
-                    suba el suyo.</p>
             </div>
 
             <!-- Lo muestra el buscador cuando ninguna tarjeta de esta pagina encaja con el texto -->
             <div class="empty" id="sinResultados" hidden>
                 <h4 th:text="#{tienda.vacio.catalogo}">No hay ningún juego que encaje</h4>
-                <p class="hint" th:text="#{tienda.vacio.catalogo.hint}">Prueba a quitar algún filtro.</p>
             </div>
 
             <div class="cat-grid" th:unless="${#lists.isEmpty(videojuegos)}">

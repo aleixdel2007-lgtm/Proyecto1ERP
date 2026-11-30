@@ -25,7 +25,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="#{panel.menu.empleados}">Empleados</h1>
-                    <p th:text="#{empleados.intro}">Dar de alta un empleado crea su usuario en la misma operación.</p>
                 </div>
                 <div class="page-actions">
                     <button type="button" class="btn"
@@ -90,7 +89,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(empleados)}">
                         <h4 th:text="#{empleados.vacio}">Todavía no hay empleados</h4>
-                        <p class="hint" th:text="#{empleados.vacio.hint}">Crea el primero.</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(empleados)}">

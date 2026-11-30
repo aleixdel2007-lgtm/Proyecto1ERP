@@ -56,7 +56,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(facturas)}">
                         <h4 th:text="#{facturas.vacio}">No hay facturas</h4>
-                        <p class="hint" th:text="#{facturas.vacio.hint}">Ninguna factura coincide con la búsqueda.</p>
                     </div>
 
                     <div class="tbl-wrap" th:if="${!#lists.isEmpty(facturas)}">

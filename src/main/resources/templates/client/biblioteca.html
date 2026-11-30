@@ -26,8 +26,6 @@
     <div class="page-head">
         <div>
             <h1 th:text="#{navbar.biblioteca}">Mi biblioteca</h1>
-            <p th:text="#{biblioteca.intro}">Los juegos que has comprado, con su clave. La clave es la prueba de que el juego
-                es tuyo, y el que trae archivo se descarga desde aquí.</p>
         </div>
     </div>
     
@@ -37,8 +35,6 @@
     <div class="card" th:if="${#lists.isEmpty(claves)}">
         <div class="empty">
             <h4 th:text="#{biblioteca.vacia}">Todavía no tienes ningún juego</h4>
-            <p class="hint" th:text="#{biblioteca.vacia.hint}">Lo que compres aparecerá aquí con su clave. Los juegos gratis no pasan
-                por la biblioteca: se descargan desde su ficha.</p>
         </div>
     </div>
 

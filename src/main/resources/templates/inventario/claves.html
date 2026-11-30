@@ -24,7 +24,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="#{panel.menu.claves}">Claves de licencia</h1>
-                    <p th:text="#{claves.intro}">El stock no es un contador: cada clave es una fila.</p>
                 </div>
             </div>
 
@@ -106,7 +105,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(claves)}">
                         <h4 th:text="#{claves.vacio}">No hay ninguna clave que encaje</h4>
-                        <p class="hint" th:text="#{claves.vacio.hint}">Prueba a quitar algún filtro.</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(claves)}">

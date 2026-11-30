@@ -37,7 +37,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="${compra.id} == null ? #{compras.nuevaOrden} : ${compra.numero}">Nueva orden de compra</h1>
-                    <p th:if="${compra.id} == null" th:text="#{compras.nuevaOrden.intro}">Se crea como BORRADOR.</p>
                     <p th:if="${compra.id != null}"
                        th:text="${compra.proveedor.nombreComercial} + ' · ' + #{compras.creadaEl} + ' '
                               + ${#temporals.format(compra.fecha, 'dd/MM/yyyy')}
@@ -119,7 +118,6 @@
 
                             <div class="empty" th:if="${#lists.isEmpty(compra.lineas)}">
                                 <h4 th:text="#{compras.sinLineas}">Esta orden no tiene ninguna línea</h4>
-                                <p class="hint" th:text="#{compras.sinLineas.hint}">Añade la primera abajo.</p>
                             </div>
 
                             <div class="tbl-wrap" th:unless="${#lists.isEmpty(compra.lineas)}">

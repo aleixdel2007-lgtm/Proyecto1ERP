@@ -108,7 +108,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(ordenes)}">
                         <h4 th:text="#{compras.vacio}">No hay ninguna orden que encaje</h4>
-                        <p class="hint" th:text="#{compras.vacio.hint}">Crea una o quita algún filtro.</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(ordenes)}">

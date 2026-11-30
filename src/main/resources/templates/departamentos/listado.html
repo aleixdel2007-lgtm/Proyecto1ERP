@@ -25,7 +25,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="#{panel.menu.departamentos}">Departamentos</h1>
-                    <p th:text="#{departamentos.intro}">Tabla relacionada con el perfil de empleado en 1:N.</p>
                 </div>
                 <div class="page-actions">
                     <a class="btn btn-primary" th:href="@{/departamentos/nuevo}">
@@ -50,7 +49,6 @@
 
                         <div class="empty" th:if="${#lists.isEmpty(departamentos)}">
                             <h4 th:text="#{departamentos.vacio}">Todavía no hay departamentos</h4>
-                            <p class="hint" th:text="#{departamentos.vacio.hint}">Crea el primero.</p>
                         </div>
 
                         <div class="tbl-wrap" th:unless="${#lists.isEmpty(departamentos)}">

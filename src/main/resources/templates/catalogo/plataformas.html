@@ -25,7 +25,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="#{panel.menu.plataformas}">Plataformas</h1>
-                    <p th:text="#{plataformas.intro}">Los sistemas en los que se puede jugar.</p>
                 </div>
                 <div class="page-actions">
                     <a class="btn btn-primary" th:href="@{/catalogo/plataformas/nuevo}">
@@ -66,7 +65,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(plataformas)}">
                         <h4 th:text="#{plataformas.vacio}">Todavía no hay plataformas</h4>
-                        <p class="hint" th:text="#{plataformas.vacio.hint}">Crea la primera con el botón «Nueva plataforma».</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(plataformas)}">

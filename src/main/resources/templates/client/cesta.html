@@ -21,7 +21,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <div class="page-head">
                 <div>
                     <h1 th:text="#{cesta.titulo}">Mi cesta</h1>
-                    <p th:text="#{cesta.intro}">Los juegos que vas a comprar. Cada juego es una licencia: solo puedes llevar una de cada.</p>
                 </div>
             </div>
 
@@ -35,7 +34,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <div class="card" th:if="${#lists.isEmpty(cesta.lineas)}">
                 <div class="empty">
                     <h4 th:text="#{cesta.vacia}">Tu cesta está vacía</h4>
-                    <p class="hint" th:text="#{cesta.vacia.hint}">Añade juegos desde su ficha en el catálogo.</p>
                     <!-- GET /tienda  →  ControllerTienda -->
                     <a class="btn btn-primary" th:href="@{/tienda}" th:text="#{cesta.irCatalogo}">Ir al catálogo</a>
                 </div>

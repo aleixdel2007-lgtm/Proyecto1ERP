@@ -20,8 +20,6 @@
     <div class="page-head">
         <div>
             <h1 th:text="#{colab.nuevo.titulo}">Subir un juego</h1>
-            <p th:text="#{colab.nuevo.intro}">Un solo formulario: rellenas la ficha, adjuntas el ZIP y las imágenes, y al guardar el
-                juego queda inactivo hasta que un gestor lo publique en la tienda.</p>
         </div>
     </div>
 
@@ -102,8 +100,6 @@
                         <label for="zip"><th:block th:text="#{colab.zip}">Archivo del juego (ZIP)</th:block> <span class="req">*</span></label>
                         <div class="file-drop">
                             <input type="file" id="zip" name="zip" accept=".zip,application/zip" required>
-                            <span class="hint" th:text="#{colab.zip.hint}">Se guarda en el ERP, fuera de la web pública: solo lo descarga
-                                quien lo haya comprado.</span>
                         </div>
                     </div>
 
@@ -133,8 +129,6 @@
                         <div class="file-drop">
                             <input type="file" id="portada" name="portada"
                                    accept="image/png,image/jpeg,image/webp" required>
-                            <span class="hint" th:text="#{colab.img.portada.hint}">Es la que sale en el catálogo y en el listado. JPG, PNG
-                                o WEBP, máximo 2 MB.</span>
                         </div>
                     </div>
 
@@ -143,14 +137,11 @@
                         <div class="file-drop">
                             <input type="file" id="banner" name="banner"
                                    accept="image/png,image/jpeg,image/webp">
-                            <span class="hint" th:text="#{colab.img.banner.hint}">La imagen ancha de la cabecera de la ficha. Si no la
-                                pones, la ficha usa la portada.</span>
                         </div>
                     </div>
 
                     <div>
                         <div class="sect-label"><th:block th:text="#{colab.img.capturas}">Capturas</th:block>
-                            <span class="hint" th:text="#{colab.img.capturas.hint}">· hasta cuatro, y se ven en el orden en que las pongas</span>
                         </div>
                         <div class="slots-img">
                             <div class="file-drop slot" th:each="i : ${#numbers.sequence(1, 4)}">

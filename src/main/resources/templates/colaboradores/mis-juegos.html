@@ -17,8 +17,6 @@
     <div class="page-head">
         <div>
             <h1 th:text="#{navbar.misJuegos}">Mis juegos</h1>
-            <p th:text="#{colab.mis.intro}">Lo que subes queda inactivo hasta que un gestor lo publica en la tienda. Si lo
-                actualizas vuelve a quedar inactivo, y se revisa otra vez antes de volver a verse.</p>
         </div>
         <div class="page-actions">
             <a class="btn btn-primary" th:href="@{/colaborador/mis-juegos/nuevo}">
@@ -34,7 +32,6 @@
 
             <div class="empty" th:if="${#lists.isEmpty(juegos)}">
                 <h4 th:text="#{colab.mis.vacia}">Todavía no has subido ningún juego</h4>
-                <p th:text="#{colab.mis.vacia.hint}">Empieza con el botón «Subir un juego»: rellenas la ficha y adjuntas el ZIP.</p>
             </div>
 
             <div class="tbl-wrap" th:unless="${#lists.isEmpty(juegos)}">

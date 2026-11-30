@@ -25,7 +25,6 @@
             <div class="page-head">
                 <div>
                     <h1 th:text="#{panel.menu.colaboradores}">Colaboradores</h1>
-                    <p th:text="#{colaboradores.intro}">Nadie se registra como colaborador: la cuenta se crea aquí.</p>
                 </div>
                 <div class="page-actions">
                     <button type="button" class="btn"
@@ -78,7 +77,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(colaboradores)}">
                         <h4 th:text="#{colaboradores.vacio}">Todavía no hay colaboradores</h4>
-                        <p class="hint" th:text="#{colaboradores.vacio.hint}">Crea el primero.</p>
                     </div>
 
                     <div class="tbl-wrap" th:unless="${#lists.isEmpty(colaboradores)}">

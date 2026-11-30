@@ -93,7 +93,6 @@
 
                     <div class="empty" th:if="${#lists.isEmpty(pedidos)}">
                         <h4 th:text="#{pedidos.vacio}">No hay pedidos</h4>
-                        <p class="hint" th:text="#{pedidos.vacio.hint}">Ningún pedido coincide con los filtros.</p>
                     </div>
 
                     <div class="tbl-wrap" th:if="${!#lists.isEmpty(pedidos)}">
